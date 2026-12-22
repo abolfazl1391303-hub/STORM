@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STORM | به‌زودی</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-family: Tahoma, sans-serif;
+  color: white;
+  background:
+    radial-gradient(circle, #153b70, #071326 55%, #02040b);
+}
+
+.content {
+  text-align: center;
+}
+
+.logo {
+  font-size: 38px;
+  font-weight: bold;
+  letter-spacing: 7px;
+  color: #60a5fa;
+  text-shadow: 0 0 25px #168cff;
+  margin-bottom: 45px;
+}
+
+.bolt {
+  font-size: 75px;
+  margin-bottom: 20px;
+  animation: flash 2s infinite;
+}
+
+h1 {
+  font-size: clamp(45px, 12vw, 75px);
+  color: white;
+  text-shadow: 0 0 25px #168cff;
+  animation: glow 2s infinite alternate;
+}
+
+p {
+  margin-top: 25px;
+  color: #93c5fd;
+  letter-spacing: 4px;
+  font-size: 13px;
+}
+
+footer {
+  position: fixed;
+  bottom: 20px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+@keyframes flash {
+  0%, 85%, 100% {opacity: 1;}
+  90% {opacity: .3;}
+}
+
+@keyframes glow {
+  from {text-shadow: 0 0 10px #168cff;}
+  to {text-shadow: 0 0 35px #38bdf8;}
+}
+</style>
+</head>
+
+<body>
+  <div class="content">
+    <div class="logo">STORM</div>
+    <div class="bolt">⚡</div>
+    <h1>به‌زودی...</h1>
+    <p>THE STORM IS COMING</p>
+  </div>
+
+  <footer>© 2026 STORM</footer>
+</body>
+</html>
