@@ -2,179 +2,188 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#071426">
-  <title>STORM MTA | فروشگاه و پنل کاربری</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Tahoma, sans-serif;
-      background: #071426;
-      color: white;
-    }
-    header {
-      background: #0c1e35;
-      padding: 18px 7%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 15px;
-      border-bottom: 1px solid #164b78;
-    }
-    .logo {
-      color: #35aaff;
-      font-size: 27px;
-      font-weight: bold;
-    }
-    nav { display: flex; gap: 20px; flex-wrap: wrap; }
-    nav a {
-      color: white;
-      text-decoration: none;
-      font-size: 14px;
-    }
-    nav a:hover { color: #35aaff; }
-    .hero {
-      text-align: center;
-      padding: 85px 15px;
-      background: radial-gradient(circle, #123b65, #071426 70%);
-    }
-    .hero h1 {
-      font-size: 45px;
-      color: #35aaff;
-      margin-bottom: 12px;
-    }
-    .hero p { color: #b7cce2; }
-    .btn {
-      display: inline-block;
-      background: #168ce0;
-      color: white;
-      padding: 12px 22px;
-      border-radius: 9px;
-      text-decoration: none;
-      margin-top: 15px;
-      border: none;
-      cursor: pointer;
-    }
-    section {
-      padding: 55px 7%;
-      text-align: center;
-    }
-    h2 { color: #35aaff; margin-bottom: 30px; }
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 20px;
-    }
-    .card {
-      background: #102640;
-      border: 1px solid #1b4c73;
-      border-radius: 14px;
-      padding: 25px 18px;
-    }
-    .card h3 { color: #54baff; }
-    .card p { color: #bdcde0; line-height: 2; }
-    .panel {
-      max-width: 430px;
-      margin: auto;
-    }
-    .panel input {
-      width: 100%;
-      padding: 14px;
-      margin: 8px 0;
-      border: 1px solid #28618c;
-      border-radius: 8px;
-      background: #071426;
-      color: white;
-      direction: rtl;
-    }
-    .note {
-      color: #a9bfd5;
-      font-size: 13px;
-      line-height: 2;
-    }
-    footer {
-      text-align: center;
-      padding: 25px;
-      background: #0c1e35;
-      color: #8faac5;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STORM MTA | فروشگاه رسمی</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#071426;
+ color:white;
+ font-family:Tahoma,sans-serif;
+}
+header{
+ background:#0c1e35;
+ padding:20px 7%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ border-bottom:1px solid #168ce0;
+}
+.logo{font-size:27px;font-weight:bold;color:#35aaff}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none}
+nav a:hover{color:#35aaff}
+.hero{
+ text-align:center;
+ padding:65px 15px;
+ background:radial-gradient(circle,#123b65,#071426 70%);
+}
+.hero h1{font-size:42px;color:#35aaff}
+.hero p{color:#b7cce2}
+section{padding:45px 7%;text-align:center}
+h2{color:#35aaff;margin-bottom:30px}
+.cards{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:18px;
+}
+.card{
+ background:#102640;
+ border:1px solid #1b4c73;
+ border-radius:14px;
+ padding:25px 15px;
+}
+.card h3{color:#54baff}
+.price{font-size:21px;font-weight:bold;color:#45c2ff}
+.coin{font-size:35px}
+.btn{
+ display:inline-block;
+ padding:11px 22px;
+ background:#168ce0;
+ color:white;
+ border:0;
+ border-radius:8px;
+ margin-top:12px;
+ text-decoration:none;
+}
+.btn:hover{background:#0873c0}
+.empty{
+ min-height:170px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ color:#7894ae;
+ border:1px dashed #28618c;
+ border-radius:12px;
+}
+footer{
+ text-align:center;
+ padding:25px;
+ background:#0c1e35;
+ color:#8faac5;
+}
+</style>
 </head>
 <body>
 
 <header>
-  <div class="logo">⚡ STORM</div>
-  <nav>
-    <a href="#home">خانه</a>
-    <a href="#shop">فروشگاه</a>
-    <a href="#support">پشتیبانی</a>
-    <a href="#panel">پنل شخصی</a>
-  </nav>
+ <div class="logo">⚡ STORM</div>
+ <nav>
+  <a href="#home">خانه</a>
+  <a href="#shop">فروشگاه</a>
+  <a href="#support">پشتیبانی</a>
+  <a href="#panel">پنل شخصی</a>
+ </nav>
 </header>
 
 <div class="hero" id="home">
-  <h1>STORM MTA</h1>
-  <p>THE STORM IS COMING ⚡</p>
-  <p>به دنیای طوفانی استورم خوش آمدید!</p>
-  <a class="btn" href="#shop">ورود به فروشگاه</a>
+ <h1>STORM MTA</h1>
+ <p>THE STORM IS COMING ⚡</p>
+ <p>فروشگاه رسمی استورم</p>
+ <a class="btn" href="#shop">ورود به فروشگاه</a>
 </div>
 
 <section id="shop">
-  <h2>🛒 فروشگاه STORM</h2>
-  <div class="cards">
-    <div class="card">
-      <h3>💎 خرید کوین</h3>
-      <p>دریافت کوین برای استفاده در سرور</p>
-      <a class="btn" href="#support">اطلاعات خرید</a>
-    </div>
-    <div class="card">
-      <h3>🚗 وسایل نقلیه</h3>
-      <p>مشاهده خدمات و وسایل نقلیه ویژه</p>
-      <a class="btn" href="#support">اطلاعات بیشتر</a>
-    </div>
-    <div class="card">
-      <h3>👑 خدمات VIP</h3>
-      <p>خدمات ویژه بازیکنان استورم</p>
-      <a class="btn" href="#support">اطلاعات بیشتر</a>
-    </div>
+ <h2>💎 فروشگاه Storm Coin</h2>
+ <div class="cards">
+
+  <div class="card">
+   <div class="coin">💎</div>
+   <h3>۲۵۰ کوین</h3>
+   <div class="price">۳٬۷۵۰ تومان</div>
+   <a class="btn" href="#support">خرید</a>
   </div>
-  <p class="note">این محصولات فعلاً نمونه هستند و خرید واقعی فعال نیست.</p>
+
+  <div class="card">
+   <div class="coin">💎</div>
+   <h3>۵۰۰ کوین</h3>
+   <div class="price">۷٬۵۰۰ تومان</div>
+   <a class="btn" href="#support">خرید</a>
+  </div>
+
+  <div class="card">
+   <div class="coin">💎</div>
+   <h3>۱۰۰۰ کوین</h3>
+   <div class="price">۱۵٬۰۰۰ تومان</div>
+   <a class="btn" href="#support">خرید</a>
+  </div>
+
+  <div class="card">
+   <div class="coin">💎</div>
+   <h3>۲۰۰۰ کوین</h3>
+   <div class="price">۳۰٬۰۰۰ تومان</div>
+   <a class="btn" href="#support">خرید</a>
+  </div>
+
+  <div class="card">
+   <div class="coin">💎</div>
+   <h3>۵۰۰۰ کوین</h3>
+   <div class="price">۷۵٬۰۰۰ تومان</div>
+   <a class="btn" href="#support">خرید</a>
+  </div>
+
+  <div class="card">
+   <div class="coin">💎</div>
+   <h3>۱۰۰۰۰ کوین</h3>
+   <div class="price">۱۵۰٬۰۰۰ تومان</div>
+   <a class="btn" href="#support">خرید</a>
+  </div>
+
+  <div class="card">
+   <div class="coin">💎</div>
+   <h3>۲۰۰۰۰ کوین</h3>
+   <div class="price">۳۰۰٬۰۰۰ تومان</div>
+   <a class="btn" href="#support">خرید</a>
+  </div>
+
+  <div class="card">
+   <div class="coin">💎</div>
+   <h3>۳۰۰۰۰ کوین</h3>
+   <div class="price">۴۵۰٬۰۰۰ تومان</div>
+   <a class="btn" href="#support">خرید</a>
+  </div>
+
+  <div class="card">
+   <div class="coin">💎</div>
+   <h3>۴۰۰۰۰ کوین</h3>
+   <div class="price">۶۰۰٬۰۰۰ تومان</div>
+   <a class="btn" href="#support">خرید</a>
+  </div>
+
+ </div>
+ <p style="color:#8faac5;margin-top:25px">
+ نرخ هر ۱۰۰۰ کوین: ۱۵٬۰۰۰ تومان
+ </p>
+ <p style="color:#ffbd65;font-size:13px">
+ خرید آنلاین فعلاً فعال نیست؛ برای خرید با پشتیبانی هماهنگ کنید.
+ </p>
 </section>
 
 <section id="support">
-  <h2>🎧 پشتیبانی STORM</h2>
-  <div class="cards">
-    <div class="card">
-      <h3>پشتیبانی بازیکنان</h3>
-      <p>برای مشکلات حساب و سرور با تیم پشتیبانی ارتباط بگیرید.</p>
-      <p>راه ارتباطی به‌زودی اضافه می‌شود.</p>
-    </div>
-    <div class="card">
-      <h3>گزارش مشکل</h3>
-      <p>گزارش مشکلات سایت و خدمات استورم</p>
-    </div>
-  </div>
+ <h2>🎧 پشتیبانی</h2>
+ <div class="empty">بخش پشتیبانی به‌زودی فعال می‌شود ⚡</div>
 </section>
 
 <section id="panel">
-  <h2>👤 پنل شخصی بازیکن</h2>
-  <div class="card panel">
-    <h3>ورود به حساب کاربری</h3>
-    <input type="text" placeholder="نام کاربری">
-    <input type="password" placeholder="رمز عبور">
-    <button class="btn" type="button" disabled>ورود به پنل (به‌زودی)</button>
-    <p class="note">
-      سیستم ورود و ثبت‌نام هنوز فعال نشده است.
-      اطلاعات حساب خود را در این صفحه وارد نکنید.
-    </p>
-  </div>
+ <h2>👤 پنل شخصی</h2>
+ <div class="empty">پنل بازیکنان به‌زودی فعال می‌شود ⚡</div>
 </section>
 
 <footer>
-  © 2026 STORM MTA | THE STORM IS COMING ⚡
+© 2026 STORM MTA | THE STORM IS COMING ⚡
 </footer>
 
 </body>
