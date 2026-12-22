@@ -1,45 +1,26 @@
+<section id="panel" class="panel-section">
+  <h2>⚡ پنل کاربری STORM</h2>
+  <p>برای ورود، اطلاعات اکانت سرور خود را وارد کنید.</p>
 
-<section id="panel">
-  <h2>👤 پنل کاربری STORM</h2>
+  <form id="loginForm">
+    <input
+      type="text"
+      id="username"
+      placeholder="نام کاربری در سرور"
+      required
+    >
 
-  <div class="card" style="max-width:400px;margin:auto">
+    <input
+      type="password"
+      id="password"
+      placeholder="رمز عبور سرور"
+      required
+    >
 
-    <h3>ورود به حساب سرور</h3>
+    <button type="submit">ورود به پنل</button>
+  </form>
 
-    <form onsubmit="login(event)">
-
-      <input
-        type="text"
-        id="username"
-        placeholder="نام کاربری در سرور"
-        required
-        style="width:100%;padding:14px;margin:10px 0"
-      >
-
-      <input
-        type="password"
-        id="password"
-        placeholder="رمز عبور سرور"
-        required
-        style="width:100%;padding:14px;margin:10px 0"
-      >
-
-      <button class="btn" type="submit">
-        ورود به پنل
-      </button>
-
-    </form>
-
-    <p id="message"></p>
-
-  </div>
+  <p id="loginMessage">
+    سیستم ورود در حال آماده‌سازی است.
+  </p>
 </section>
-
-<script>
-function login(event) {
-  event.preventDefault();
-
-  document.getElementById("message").textContent =
-    "سیستم اتصال به سرور هنوز فعال نشده است.";
-}
-</script>
