@@ -1,25 +1,29 @@
 
-<section id="support">
-  <h2>🎧 پشتیبانی STORM</h2>
+document.getElementById("supportForm")
+.addEventListener("submit", async function(e) {
+  e.preventDefault();
 
-  <div class="box">
-    <div style="font-size:45px">💬</div>
+  const name = document.getElementById("supportName").value.trim();
+  const message = document.getElementById("supportText").value.trim();
+  const status = document.getElementById("supportStatus");
 
-    <h3>ارتباط با مدیریت</h3>
+  const text =
+    "پشتیبانی STORM MTA ⚡\n" +
+    "نام کاربر: " + name + "\n" +
+    "پیام: " + message;
 
-    <p style="color:#8faac5">
-      برای دریافت پشتیبانی وارد روبیکا شوید.
-    </p>
+  try {
+    await navigator.clipboard.writeText(text);
 
-    <p style="color:#35aaff;font-size:20px;direction:ltr">
-      @abolfazlarefi303
-    </p>
+    status.textContent =
+      "متن پیام کپی شد؛ حالا آن را در گفت‌وگوی روبیکا ارسال کن.";
 
-    <a class="btn"
-       href="https://rubika.ir/abolfazlarefi303"
-       target="_blank"
-       rel="noopener">
-       ورود به روبیکا
-    </a>
-  </div>
-</section>
+    window.open(
+      "https://rubika.ir/abolfazlarefi303",
+      "_blank"
+    );
+  } catch (error) {
+    status.textContent =
+      "کپی خودکار انجام نشد. از دکمه ورود به روبیکا استفاده کن.";
+  }
+});
