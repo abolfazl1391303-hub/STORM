@@ -1,224 +1,329 @@
-<!DOCTYPE html>  <html lang="fa" dir="rtl">  
-<head>  
-<meta charset="UTF-8">  
-<meta name="viewport" content="width=device-width, initial-scale=1.0">  
-<title>STORM MTA | فروشگاه رسمی</title>  <style>  
-*{box-sizing:border-box}  
-body{  
- margin:0;  
- background:#071426;  
- color:white;  
- font-family:Tahoma,sans-serif;  
-}  
-header{  
- background:#0c1e35;  
- padding:20px 7%;  
- display:flex;  
- justify-content:space-between;  
- align-items:center;  
- flex-wrap:wrap;  
- border-bottom:1px solid #168ce0;  
-}  
-.logo{font-size:27px;font-weight:bold;color:#35aaff}  
-nav{display:flex;gap:18px;flex-wrap:wrap}  
-nav a{color:white;text-decoration:none}  
-nav a:hover{color:#35aaff}  
-.hero{  
- text-align:center;  
- padding:65px 15px;  
- background:radial-gradient(circle,#123b65,#071426 70%);  
-}  
-.hero h1{font-size:42px;color:#35aaff}  
-.hero p{color:#b7cce2}  
-section{padding:45px 7%;text-align:center}  
-h2{color:#35aaff;margin-bottom:30px}  
-.cards{  
- display:grid;  
- grid-template-columns:repeat(auto-fit,minmax(210px,1fr));  
- gap:18px;  
-}  
-.card{  
- background:#102640;  
- border:1px solid #1b4c73;  
- border-radius:14px;  
- padding:25px 15px;  
-}  
-.card h3{color:#54baff}  
-.price{font-size:21px;font-weight:bold;color:#45c2ff}  
-.coin{font-size:35px}  
-.btn{  
- display:inline-block;  
- padding:11px 22px;  
- background:#168ce0;  
- color:white;  
- border:0;  
- border-radius:8px;  
- margin-top:12px;  
- text-decoration:none;  
-}  
-.btn:hover{background:#0873c0}  
-.empty{  
- min-height:170px;  
- display:flex;  
- justify-content:center;  
- align-items:center;  
- color:#7894ae;  
- border:1px dashed #28618c;  
- border-radius:12px;  
-}  
-  
-/* پنل کاربری */  
-.panel-section {  
-  text-align: center;  
-  padding: 45px 20px;  
-  color: white;  
-}  
-  
-.panel-section input {  
-  display: block;  
-  width: 85%;  
-  max-width: 350px;  
-  margin: 15px auto;  
-  padding: 14px;  
-  border-radius: 10px;  
-  border: 1px solid #168cff;  
-  background: #101b32;  
-  color: white;  
-  font-family: Tahoma,sans-serif;  
-}  
-  
-.panel-section input::placeholder{  
- color:#8faac5;  
-}  
-  
-.panel-section button {  
-  padding: 13px 35px;  
-  background: #087cff;  
-  color: white;  
-  border: none;  
-  border-radius: 10px;  
-  cursor: pointer;  
-  font-family: Tahoma,sans-serif;  
-}  
-  
-.panel-section button:hover{  
- background:#168ce0;  
-}  
-  
-#panelMessage{  
- color:#ffbd65;  
- font-size:13px;  
- margin-top:18px;  
-}  
-  
-footer{  
- text-align:center;  
- padding:25px;  
- background:#0c1e35;  
- color:#8faac5;  
-}  
-</style>  </head>  <body>  <header>  
- <div class="logo">⚡ STORM</div>  
- <nav>  
-  <a href="#home">خانه</a>  
-  <a href="#shop">فروشگاه</a>  
-  <a href="#support">پشتیبانی</a>  
-  <a href="#panel">پنل شخصی</a>  
- </nav>  
-</header>  <div class="hero" id="home">  
- <h1>STORM MTA</h1>  
- <p>THE STORM IS COMING ⚡</p>  
- <p>فروشگاه رسمی استورم</p>  
- <a class="btn" href="#shop">ورود به فروشگاه</a>  
-</div>  <section id="shop">  
- <h2>💎 فروشگاه Storm Coin</h2>  
- <div class="cards">    <div class="card">  
-   <div class="coin">💎</div>  
-   <h3>۲۵۰ کوین</h3>  
-   <div class="price">۳٬۷۵۰ تومان</div>  
-   <a class="btn" href="#support">خرید</a>  
-  </div>    <div class="card">  
-   <div class="coin">💎</div>  
-   <h3>۵۰۰ کوین</h3>  
-   <div class="price">۷٬۵۰۰ تومان</div>  
-   <a class="btn" href="#support">خرید</a>  
-  </div>    <div class="card">  
-   <div class="coin">💎</div>  
-   <h3>۱۰۰۰ کوین</h3>  
-   <div class="price">۱۵٬۰۰۰ تومان</div>  
-   <a class="btn" href="#support">خرید</a>  
-  </div>    <div class="card">  
-   <div class="coin">💎</div>  
-   <h3>۲۰۰۰ کوین</h3>  
-   <div class="price">۳۰٬۰۰۰ تومان</div>  
-   <a class="btn" href="#support">خرید</a>  
-  </div>    <div class="card">  
-   <div class="coin">💎</div>  
-   <h3>۵۰۰۰ کوین</h3>  
-   <div class="price">۷۵٬۰۰۰ تومان</div>  
-   <a class="btn" href="#support">خرید</a>  
-  </div>    <div class="card">  
-   <div class="coin">💎</div>  
-   <h3>۱۰۰۰۰ کوین</h3>  
-   <div class="price">۱۵۰٬۰۰۰ تومان</div>  
-   <a class="btn" href="#support">خرید</a>  
-  </div>    <div class="card">  
-   <div class="coin">💎</div>  
-   <h3>۲۰۰۰۰ کوین</h3>  
-   <div class="price">۳۰۰٬۰۰۰ تومان</div>  
-   <a class="btn" href="#support">خرید</a>  
-  </div>    <div class="card">  
-   <div class="coin">💎</div>  
-   <h3>۳۰۰۰۰ کوین</h3>  
-   <div class="price">۴۵۰٬۰۰۰ تومان</div>  
-   <a class="btn" href="#support">خرید</a>  
-  </div>    <div class="card">  
-   <div class="coin">💎</div>  
-   <h3>۴۰۰۰۰ کوین</h3>  
-   <div class="price">۶۰۰٬۰۰۰ تومان</div>  
-   <a class="btn" href="#support">خرید</a>  
-  </div>   </div>   <p style="color:#8faac5;margin-top:25px">  
- نرخ هر ۱۰۰۰ کوین: ۱۵٬۰۰۰ تومان  
- </p>   <p style="color:#ffbd65;font-size:13px">  
- خرید آنلاین فعلاً فعال نیست؛ برای خرید با پشتیبانی هماهنگ کنید.  
- </p>  
-</section>  <section id="support">  
- <h2>🎧 پشتیبانی</h2>  
- <div class="empty">  
- بخش پشتیبانی به‌زودی فعال می‌شود ⚡  
- </div>  
-</section>  <!-- پنل کاربری -->  <section id="panel" class="panel-section">   <h2>👤 پنل شخصی STORM</h2>   <h3>ورود به حساب کاربری</h3>   <p style="color:#8faac5;font-size:13px">  
- با اطلاعات اکانت قبلی خود در سرور وارد شوید.  
- </p>   <form id="loginForm">  <input
-type="text"
-id="username"
-placeholder="نام کاربری در سرور"
-autocomplete="username"
-required
 
-> 
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STORM MTA | فروشگاه رسمی</title>
 
-<input
-type="password"
-id="password"
-placeholder="رمز عبور سرور"
-autocomplete="current-password"
-required
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#071426;
+ color:white;
+ font-family:Tahoma,sans-serif;
+}
+header{
+ background:#0c1e35;
+ padding:20px 7%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ border-bottom:1px solid #168ce0;
+}
+.logo{font-size:27px;font-weight:bold;color:#35aaff}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none}
+nav a:hover{color:#35aaff}
+.hero{
+ text-align:center;
+ padding:65px 15px;
+ background:radial-gradient(circle,#123b65,#071426 70%);
+}
+.hero h1{font-size:42px;color:#35aaff}
+.hero p{color:#b7cce2}
+section{padding:45px 7%;text-align:center}
+h2{color:#35aaff;margin-bottom:30px}
+.cards{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:18px;
+}
+.card{
+ background:#102640;
+ border:1px solid #1b4c73;
+ border-radius:14px;
+ padding:25px 15px;
+}
+.card h3{color:#54baff}
+.price{font-size:21px;font-weight:bold;color:#45c2ff}
+.coin{font-size:35px}
+.btn{
+ display:inline-block;
+ padding:11px 22px;
+ background:#168ce0;
+ color:white;
+ border:0;
+ border-radius:8px;
+ margin-top:12px;
+ text-decoration:none;
+ cursor:pointer;
+ font-family:Tahoma,sans-serif;
+}
+.btn:hover{background:#0873c0}
+.empty{
+ min-height:170px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ color:#7894ae;
+ border:1px dashed #28618c;
+ border-radius:12px;
+}
 
-> 
+/* پنل کاربری */
+.panel-section {
+  text-align: center;
+  padding: 45px 20px;
+  color: white;
+}
+.panel-section input {
+  display: block;
+  width: 85%;
+  max-width: 350px;
+  margin: 15px auto;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid #168cff;
+  background: #101b32;
+  color: white;
+  font-family: Tahoma,sans-serif;
+}
+.panel-section input::placeholder{
+ color:#8faac5;
+}
+.panel-section button {
+  padding: 13px 35px;
+  background: #087cff;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: Tahoma,sans-serif;
+}
+.panel-section button:hover{
+ background:#168ce0;
+}
+#panelMessage{
+ color:#ffbd65;
+ font-size:13px;
+ margin-top:18px;
+}
 
-  <button type="submit">  
-   ورود به پنل  
-  </button>   </form>   <p id="panelMessage">  
- اتصال به سرور هنوز فعال نشده است.  
- </p>  </section>  <footer>  
-© 2026 STORM MTA | THE STORM IS COMING ⚡  
-</footer>  <script>  
-document.getElementById("loginForm").addEventListener("submit",function(e){  
- e.preventDefault();  
-  
- document.getElementById("panelMessage").textContent =  
- "اتصال به سرور هنوز راه‌اندازی نشده است.";  
-});  
-</script>  </body>  
-</html>  
+/* پشتیبانی روبیکا */
+.support-box{
+ background:#102640;
+ border:1px solid #1b4c73;
+ border-radius:14px;
+ padding:30px 15px;
+ max-width:450px;
+ margin:auto;
+}
+.support-icon{
+ font-size:55px;
+ margin-bottom:10px;
+}
+.rubika-id{
+ direction:ltr;
+ color:#54baff;
+ font-size:21px;
+ font-weight:bold;
+ margin:20px 0;
+}
+footer{
+ text-align:center;
+ padding:25px;
+ background:#0c1e35;
+ color:#8faac5;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">⚡ STORM</div>
+ <nav>
+  <a href="#home">خانه</a>
+  <a href="#shop">فروشگاه</a>
+  <a href="#support">پشتیبانی</a>
+  <a href="#panel">پنل شخصی</a>
+ </nav>
+</header>
+
+<div class="hero" id="home">
+ <h1>STORM MTA</h1>
+ <p>THE STORM IS COMING ⚡</p>
+ <p>فروشگاه رسمی استورم</p>
+ <a class="btn" href="#shop">ورود به فروشگاه</a>
+</div>
+
+<section id="shop">
+ <h2>💎 فروشگاه Storm Coin</h2>
+
+ <div class="cards">
+
+  <div class="card">
+   <div class="coin">💎</div>
+   <h3>۲۵۰ کوین</h3>
+   <div class="price">۳٬۷۵۰ تومان</div>
+   <a class="btn" href="#support">خرید</a>
+  </div>
+
+  <div class="card">
+   <div class="coin">💎</div>
+   <h3>۵۰۰ کوین</h3>
+   <div class="price">۷٬۵۰۰ تومان</div>
+   <a class="btn" href="#support">خرید</a>
+  </div>
+
+  <div class="card">
+   <div class="coin">💎</div>
+   <h3>۱۰۰۰ کوین</h3>
+   <div class="price">۱۵٬۰۰۰ تومان</div>
+   <a class="btn" href="#support">خرید</a>
+  </div>
+
+  <div class="card">
+   <div class="coin">💎</div>
+   <h3>۲۰۰۰ کوین</h3>
+   <div class="price">۳۰٬۰۰۰ تومان</div>
+   <a class="btn" href="#support">خرید</a>
+  </div>
+
+  <div class="card">
+   <div class="coin">💎</div>
+   <h3>۵۰۰۰ کوین</h3>
+   <div class="price">۷۵٬۰۰۰ تومان</div>
+   <a class="btn" href="#support">خرید</a>
+  </div>
+
+  <div class="card">
+   <div class="coin">💎</div>
+   <h3>۱۰۰۰۰ کوین</h3>
+   <div class="price">۱۵۰٬۰۰۰ تومان</div>
+   <a class="btn" href="#support">خرید</a>
+  </div>
+
+  <div class="card">
+   <div class="coin">💎</div>
+   <h3>۲۰۰۰۰ کوین</h3>
+   <div class="price">۳۰۰٬۰۰۰ تومان</div>
+   <a class="btn" href="#support">خرید</a>
+  </div>
+
+  <div class="card">
+   <div class="coin">💎</div>
+   <h3>۳۰۰۰۰ کوین</h3>
+   <div class="price">۴۵۰٬۰۰۰ تومان</div>
+   <a class="btn" href="#support">خرید</a>
+  </div>
+
+  <div class="card">
+   <div class="coin">💎</div>
+   <h3>۴۰۰۰۰ کوین</h3>
+   <div class="price">۶۰۰٬۰۰۰ تومان</div>
+   <a class="btn" href="#support">خرید</a>
+  </div>
+
+ </div>
+
+ <p style="color:#8faac5;margin-top:25px">
+ نرخ هر ۱۰۰۰ کوین: ۱۵٬۰۰۰ تومان
+ </p>
+
+ <p style="color:#ffbd65;font-size:13px">
+ خرید آنلاین فعلاً فعال نیست؛ برای خرید با پشتیبانی هماهنگ کنید.
+ </p>
+</section>
+
+<!-- پشتیبانی روبیکا -->
+<section id="support">
+ <h2>🎧 پشتیبانی STORM</h2>
+
+ <div class="support-box">
+
+  <div class="support-icon">💬</div>
+
+  <h3>ارتباط با مدیریت</h3>
+
+  <p style="color:#8faac5">
+   برای خرید کوین و دریافت پشتیبانی
+   از طریق روبیکا با ما در ارتباط باشید.
+  </p>
+
+  <div class="rubika-id">
+   @abolfazlarefi303
+  </div>
+
+  <a
+   class="btn"
+   href="https://rubika.ir/abolfazlarefi303"
+   target="_blank"
+   rel="noopener noreferrer"
+  >
+   ورود به پشتیبانی روبیکا
+  </a>
+
+ </div>
+</section>
+
+<!-- پنل کاربری -->
+<section id="panel" class="panel-section">
+
+ <h2>👤 پنل شخصی STORM</h2>
+
+ <h3>ورود به حساب کاربری</h3>
+
+ <p style="color:#8faac5;font-size:13px">
+ با اطلاعات اکانت قبلی خود در سرور وارد شوید.
+ </p>
+
+ <form id="loginForm">
+
+  <input
+   type="text"
+   id="username"
+   placeholder="نام کاربری در سرور"
+   autocomplete="username"
+   required
+  >
+
+  <input
+   type="password"
+   id="password"
+   placeholder="رمز عبور سرور"
+   autocomplete="current-password"
+   required
+  >
+
+  <button type="submit">
+   ورود به پنل
+  </button>
+
+ </form>
+
+ <p id="panelMessage">
+ اتصال به سرور هنوز فعال نشده است.
+ </p>
+
+</section>
+
+<footer>
+© 2026 STORM MTA | THE STORM IS COMING ⚡
+</footer>
+
+<script>
+document.getElementById("loginForm")
+.addEventListener("submit",function(e){
+ e.preventDefault();
+
+ document.getElementById("panelMessage").textContent =
+ "اتصال به سرور هنوز راه‌اندازی نشده است.";
+});
+</script>
+
+</body>
+</html>
