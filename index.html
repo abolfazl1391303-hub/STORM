@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>STORM MTA | فروشگاه رسمی</title>
+
 <style>
 *{box-sizing:border-box}
 body{
@@ -58,7 +59,6 @@ h2{color:#35aaff;margin-bottom:30px}
  border-radius:8px;
  margin-top:12px;
  text-decoration:none;
- cursor:pointer;
 }
 .btn:hover{background:#0873c0}
 .empty{
@@ -72,27 +72,48 @@ h2{color:#35aaff;margin-bottom:30px}
 }
 
 /* پنل کاربری */
-.login-box{
- max-width:420px;
- margin:auto;
- padding:30px 20px;
- background:#102640;
- border:1px solid #1b4c73;
- border-radius:14px;
+.panel-section {
+  text-align: center;
+  padding: 45px 20px;
+  color: white;
 }
-.login-box input{
- width:100%;
- padding:14px;
- margin:10px 0;
- border-radius:8px;
- border:1px solid #28618c;
- background:#071426;
- color:white;
- font-family:Tahoma;
+
+.panel-section input {
+  display: block;
+  width: 85%;
+  max-width: 350px;
+  margin: 15px auto;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid #168cff;
+  background: #101b32;
+  color: white;
+  font-family: Tahoma,sans-serif;
 }
-.login-box input::placeholder{color:#8faac5}
-.login-box button{width:100%;font-family:Tahoma}
-#loginMessage{color:#ffbd65;font-size:13px;margin-top:18px}
+
+.panel-section input::placeholder{
+ color:#8faac5;
+}
+
+.panel-section button {
+  padding: 13px 35px;
+  background: #087cff;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: Tahoma,sans-serif;
+}
+
+.panel-section button:hover{
+ background:#168ce0;
+}
+
+#panelMessage{
+ color:#ffbd65;
+ font-size:13px;
+ margin-top:18px;
+}
 
 footer{
  text-align:center;
@@ -102,6 +123,7 @@ footer{
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -125,20 +147,75 @@ footer{
  <h2>💎 فروشگاه Storm Coin</h2>
  <div class="cards">
 
-  <div class="card"><div class="coin">💎</div><h3>۲۵۰ کوین</h3><div class="price">۳٬۷۵۰ تومان</div><a class="btn" href="#support">خرید</a></div>
-  <div class="card"><div class="coin">💎</div><h3>۵۰۰ کوین</h3><div class="price">۷٬۵۰۰ تومان</div><a class="btn" href="#support">خرید</a></div>
-  <div class="card"><div class="coin">💎</div><h3>۱۰۰۰ کوین</h3><div class="price">۱۵٬۰۰۰ تومان</div><a class="btn" href="#support">خرید</a></div>
-  <div class="card"><div class="coin">💎</div><h3>۲۰۰۰ کوین</h3><div class="price">۳۰٬۰۰۰ تومان</div><a class="btn" href="#support">خرید</a></div>
-  <div class="card"><div class="coin">💎</div><h3>۵۰۰۰ کوین</h3><div class="price">۷۵٬۰۰۰ تومان</div><a class="btn" href="#support">خرید</a></div>
-  <div class="card"><div class="coin">💎</div><h3>۱۰۰۰۰ کوین</h3><div class="price">۱۵۰٬۰۰۰ تومان</div><a class="btn" href="#support">خرید</a></div>
-  <div class="card"><div class="coin">💎</div><h3>۲۰۰۰۰ کوین</h3><div class="price">۳۰۰٬۰۰۰ تومان</div><a class="btn" href="#support">خرید</a></div>
-  <div class="card"><div class="coin">💎</div><h3>۳۰۰۰۰ کوین</h3><div class="price">۴۵۰٬۰۰۰ تومان</div><a class="btn" href="#support">خرید</a></div>
-  <div class="card"><div class="coin">💎</div><h3>۴۰۰۰۰ کوین</h3><div class="price">۶۰۰٬۰۰۰ تومان</div><a class="btn" href="#support">خرید</a></div>
+  <div class="card">
+   <div class="coin">💎</div>
+   <h3>۲۵۰ کوین</h3>
+   <div class="price">۳٬۷۵۰ تومان</div>
+   <a class="btn" href="#support">خرید</a>
+  </div>
+
+  <div class="card">
+   <div class="coin">💎</div>
+   <h3>۵۰۰ کوین</h3>
+   <div class="price">۷٬۵۰۰ تومان</div>
+   <a class="btn" href="#support">خرید</a>
+  </div>
+
+  <div class="card">
+   <div class="coin">💎</div>
+   <h3>۱۰۰۰ کوین</h3>
+   <div class="price">۱۵٬۰۰۰ تومان</div>
+   <a class="btn" href="#support">خرید</a>
+  </div>
+
+  <div class="card">
+   <div class="coin">💎</div>
+   <h3>۲۰۰۰ کوین</h3>
+   <div class="price">۳۰٬۰۰۰ تومان</div>
+   <a class="btn" href="#support">خرید</a>
+  </div>
+
+  <div class="card">
+   <div class="coin">💎</div>
+   <h3>۵۰۰۰ کوین</h3>
+   <div class="price">۷۵٬۰۰۰ تومان</div>
+   <a class="btn" href="#support">خرید</a>
+  </div>
+
+  <div class="card">
+   <div class="coin">💎</div>
+   <h3>۱۰۰۰۰ کوین</h3>
+   <div class="price">۱۵۰٬۰۰۰ تومان</div>
+   <a class="btn" href="#support">خرید</a>
+  </div>
+
+  <div class="card">
+   <div class="coin">💎</div>
+   <h3>۲۰۰۰۰ کوین</h3>
+   <div class="price">۳۰۰٬۰۰۰ تومان</div>
+   <a class="btn" href="#support">خرید</a>
+  </div>
+
+  <div class="card">
+   <div class="coin">💎</div>
+   <h3>۳۰۰۰۰ کوین</h3>
+   <div class="price">۴۵۰٬۰۰۰ تومان</div>
+   <a class="btn" href="#support">خرید</a>
+  </div>
+
+  <div class="card">
+   <div class="coin">💎</div>
+   <h3>۴۰۰۰۰ کوین</h3>
+   <div class="price">۶۰۰٬۰۰۰ تومان</div>
+   <a class="btn" href="#support">خرید</a>
+  </div>
 
  </div>
+
  <p style="color:#8faac5;margin-top:25px">
  نرخ هر ۱۰۰۰ کوین: ۱۵٬۰۰۰ تومان
  </p>
+
  <p style="color:#ffbd65;font-size:13px">
  خرید آنلاین فعلاً فعال نیست؛ برای خرید با پشتیبانی هماهنگ کنید.
  </p>
@@ -146,43 +223,50 @@ footer{
 
 <section id="support">
  <h2>🎧 پشتیبانی</h2>
- <div class="empty">بخش پشتیبانی به‌زودی فعال می‌شود ⚡</div>
+ <div class="empty">
+ بخش پشتیبانی به‌زودی فعال می‌شود ⚡
+ </div>
 </section>
 
-<!-- پنل شخصی جدید -->
-<section id="panel">
+<!-- پنل کاربری -->
+<section id="panel" class="panel-section">
+
  <h2>👤 پنل شخصی STORM</h2>
 
- <div class="login-box">
-  <h3>ورود به حساب کاربری</h3>
-  <p style="color:#8faac5;font-size:13px">
-  با اطلاعات اکانت قبلی خود در سرور وارد شوید.
-  </p>
+ <h3>ورود به حساب کاربری</h3>
 
-  <form id="loginForm">
-   <input
-    type="text"
-    id="username"
-    placeholder="نام کاربری در سرور"
-    autocomplete="username"
-    required
-   >
+ <p style="color:#8faac5;font-size:13px">
+ با اطلاعات اکانت قبلی خود در سرور وارد شوید.
+ </p>
 
-   <input
-    type="password"
-    id="password"
-    placeholder="رمز عبور سرور"
-    autocomplete="current-password"
-    required
-   >
+ <form id="loginForm">
 
-   <button class="btn" type="submit">ورود به پنل</button>
-  </form>
+  <input
+   type="text"
+   id="username"
+   placeholder="نام کاربری در سرور"
+   autocomplete="username"
+   required
+  >
 
-  <p id="loginMessage">
-   اتصال به سرور هنوز فعال نشده است.
-  </p>
- </div>
+  <input
+   type="password"
+   id="password"
+   placeholder="رمز عبور سرور"
+   autocomplete="current-password"
+   required
+  >
+
+  <button type="submit">
+   ورود به پنل
+  </button>
+
+ </form>
+
+ <p id="panelMessage">
+ اتصال به سرور هنوز فعال نشده است.
+ </p>
+
 </section>
 
 <footer>
@@ -192,8 +276,9 @@ footer{
 <script>
 document.getElementById("loginForm").addEventListener("submit",function(e){
  e.preventDefault();
- document.getElementById("loginMessage").textContent =
- "سیستم اتصال به سرور هنوز راه‌اندازی نشده است.";
+
+ document.getElementById("panelMessage").textContent =
+ "اتصال به سرور هنوز راه‌اندازی نشده است.";
 });
 </script>
 
