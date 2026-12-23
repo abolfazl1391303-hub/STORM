@@ -63,56 +63,38 @@ h2{color:#35aaff;margin-bottom:30px}
  font-family:Tahoma,sans-serif;
 }
 .btn:hover{background:#0873c0}
-.empty{
- min-height:170px;
- display:flex;
- justify-content:center;
- align-items:center;
- color:#7894ae;
- border:1px dashed #28618c;
- border-radius:12px;
-}
-
-/* پنل کاربری */
 .panel-section {
-  text-align: center;
-  padding: 45px 20px;
-  color: white;
+ text-align:center;
+ padding:45px 20px;
+ color:white;
 }
 .panel-section input {
-  display: block;
-  width: 85%;
-  max-width: 350px;
-  margin: 15px auto;
-  padding: 14px;
-  border-radius: 10px;
-  border: 1px solid #168cff;
-  background: #101b32;
-  color: white;
-  font-family: Tahoma,sans-serif;
+ display:block;
+ width:85%;
+ max-width:350px;
+ margin:15px auto;
+ padding:14px;
+ border-radius:10px;
+ border:1px solid #168cff;
+ background:#101b32;
+ color:white;
+ font-family:Tahoma,sans-serif;
 }
-.panel-section input::placeholder{
- color:#8faac5;
-}
+.panel-section input::placeholder{color:#8faac5}
 .panel-section button {
-  padding: 13px 35px;
-  background: #087cff;
-  color: white;
-  border: none;
-  border-radius: 10px;
-  cursor: pointer;
-  font-family: Tahoma,sans-serif;
-}
-.panel-section button:hover{
- background:#168ce0;
+ padding:13px 35px;
+ background:#087cff;
+ color:white;
+ border:none;
+ border-radius:10px;
+ cursor:pointer;
+ font-family:Tahoma,sans-serif;
 }
 #panelMessage{
  color:#ffbd65;
  font-size:13px;
  margin-top:18px;
 }
-
-/* پشتیبانی روبیکا */
 .support-box{
  background:#102640;
  border:1px solid #1b4c73;
@@ -121,10 +103,7 @@ h2{color:#35aaff;margin-bottom:30px}
  max-width:450px;
  margin:auto;
 }
-.support-icon{
- font-size:55px;
- margin-bottom:10px;
-}
+.support-icon{font-size:55px;margin-bottom:10px}
 .rubika-id{
  direction:ltr;
  color:#54baff;
@@ -138,6 +117,15 @@ footer{
  background:#0c1e35;
  color:#8faac5;
 }
+.forum-preview{
+ max-width:650px;
+ margin:auto;
+ background:#102640;
+ border:1px solid #1b4c73;
+ border-radius:14px;
+ padding:25px;
+}
+.forum-preview p{color:#b7cce2}
 </style>
 </head>
 
@@ -150,6 +138,7 @@ footer{
   <a href="#shop">فروشگاه</a>
   <a href="#support">پشتیبانی</a>
   <a href="#panel">پنل شخصی</a>
+  <a href="forum.html">فروم</a>
  </nav>
 </header>
 
@@ -253,73 +242,47 @@ footer{
  </p>
 </section>
 
-<!-- پشتیبانی روبیکا -->
 <section id="support">
  <h2>🎧 پشتیبانی STORM</h2>
-
  <div class="support-box">
   <div class="support-icon">💬</div>
   <h3>ارتباط با مدیریت</h3>
-
   <p style="color:#8faac5">
    برای خرید کوین و دریافت پشتیبانی
    از طریق روبیکا با ما در ارتباط باشید.
   </p>
-
-  <div class="rubika-id">
-   @abolfazlarefi303
-  </div>
-
-  <a
-   class="btn"
+  <div class="rubika-id">@abolfazlarefi303</div>
+  <a class="btn"
    href="https://rubika.ir/abolfazlarefi303"
    target="_blank"
-   rel="noopener noreferrer"
-  >
+   rel="noopener noreferrer">
    ورود به پشتیبانی روبیکا
   </a>
  </div>
 </section>
 
-<!-- پنل کاربری -->
 <section id="panel" class="panel-section">
-
  <h2>👤 پنل شخصی STORM</h2>
-
  <h3>ورود به حساب کاربری</h3>
-
  <p style="color:#8faac5;font-size:13px">
- با اطلاعات اکانت قبلی خود در سرور وارد شوید.
+  با اطلاعات اکانت قبلی خود در سرور وارد شوید.
  </p>
 
  <form id="loginForm">
-
-  <input
-   type="text"
-   id="username"
+  <input type="text" id="username"
    placeholder="نام کاربری در سرور"
-   autocomplete="username"
-   required
-  >
+   autocomplete="username" required>
 
-  <input
-   type="password"
-   id="password"
+  <input type="password" id="password"
    placeholder="رمز عبور سرور"
-   autocomplete="current-password"
-   required
-  >
+   autocomplete="current-password" required>
 
-  <button type="submit">
-   ورود به پنل
-  </button>
-
+  <button type="submit">ورود به پنل</button>
  </form>
 
  <p id="panelMessage">
- اتصال به سرور هنوز فعال نشده است.
+  اتصال به سرور هنوز فعال نشده است.
  </p>
-
 </section>
 
 <footer>
@@ -330,7 +293,6 @@ footer{
 document.getElementById("loginForm")
 .addEventListener("submit",function(e){
  e.preventDefault();
-
  document.getElementById("panelMessage").textContent =
  "اتصال به سرور هنوز راه‌اندازی نشده است.";
 });
