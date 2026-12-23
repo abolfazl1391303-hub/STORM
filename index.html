@@ -4,128 +4,92 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>STORM MTA | فروشگاه رسمی</title>
+<title>STORM MTA | Official Website</title>
 
 <style>
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
- margin:0;
- background:#071426;
- color:white;
+ margin:0;background:#071426;color:white;
  font-family:Tahoma,sans-serif;
 }
 header{
- background:#0c1e35;
- padding:20px 7%;
- display:flex;
- justify-content:space-between;
- align-items:center;
- flex-wrap:wrap;
+ background:#0c1e35;padding:18px 6%;
+ display:flex;justify-content:space-between;
+ align-items:center;flex-wrap:wrap;
  border-bottom:1px solid #168ce0;
 }
 .logo{font-size:27px;font-weight:bold;color:#35aaff}
-nav{display:flex;gap:18px;flex-wrap:wrap}
-nav a{color:white;text-decoration:none}
+nav{display:flex;gap:15px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
 nav a:hover{color:#35aaff}
 .hero{
- text-align:center;
- padding:65px 15px;
+ text-align:center;padding:65px 15px;
  background:radial-gradient(circle,#123b65,#071426 70%);
 }
 .hero h1{font-size:42px;color:#35aaff}
 .hero p{color:#b7cce2}
-section{padding:45px 7%;text-align:center}
-h2{color:#35aaff;margin-bottom:30px}
+section{padding:40px 7%;text-align:center}
+h2{color:#35aaff;margin-bottom:28px}
 .cards{
  display:grid;
- grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
- gap:18px;
+ grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+ gap:16px;
 }
-.card{
- background:#102640;
- border:1px solid #1b4c73;
- border-radius:14px;
- padding:25px 15px;
+.card,.box{
+ background:#102640;border:1px solid #1b4c73;
+ border-radius:14px;padding:22px 15px;
 }
 .card h3{color:#54baff}
-.price{font-size:21px;font-weight:bold;color:#45c2ff}
 .coin{font-size:35px}
+.price{font-size:20px;font-weight:bold;color:#45c2ff}
 .btn{
- display:inline-block;
- padding:11px 22px;
- background:#168ce0;
- color:white;
- border:0;
- border-radius:8px;
- margin-top:12px;
- text-decoration:none;
- cursor:pointer;
+ display:inline-block;padding:11px 20px;
+ background:#168ce0;color:white;border:0;
+ border-radius:8px;margin-top:12px;
+ text-decoration:none;cursor:pointer;
  font-family:Tahoma,sans-serif;
 }
 .btn:hover{background:#0873c0}
-.panel-section {
- text-align:center;
- padding:45px 20px;
- color:white;
-}
-.panel-section input {
- display:block;
- width:85%;
- max-width:350px;
- margin:15px auto;
- padding:14px;
- border-radius:10px;
- border:1px solid #168cff;
- background:#101b32;
- color:white;
+input,textarea,select{
+ display:block;width:90%;max-width:350px;
+ margin:12px auto;padding:13px;
+ border-radius:9px;border:1px solid #168cff;
+ background:#071426;color:white;
  font-family:Tahoma,sans-serif;
 }
-.panel-section input::placeholder{color:#8faac5}
-.panel-section button {
- padding:13px 35px;
- background:#087cff;
- color:white;
- border:none;
- border-radius:10px;
- cursor:pointer;
- font-family:Tahoma,sans-serif;
-}
-#panelMessage{
- color:#ffbd65;
- font-size:13px;
- margin-top:18px;
-}
-.support-box{
- background:#102640;
- border:1px solid #1b4c73;
- border-radius:14px;
- padding:30px 15px;
- max-width:450px;
- margin:auto;
-}
-.support-icon{font-size:55px;margin-bottom:10px}
+textarea{min-height:100px}
+.support-box{max-width:450px;margin:auto}
 .rubika-id{
- direction:ltr;
- color:#54baff;
- font-size:21px;
- font-weight:bold;
- margin:20px 0;
+ direction:ltr;color:#54baff;
+ font-size:21px;font-weight:bold;margin:20px;
 }
+.status{color:#ffbd65;font-size:13px}
+.forum-page{display:none;min-height:70vh}
+.forum-page.active{display:block}
+.forum-list{
+ max-width:750px;margin:auto;
+ text-align:right;
+}
+.forum-item{
+ background:#102640;border:1px solid #1b4c73;
+ border-radius:12px;padding:18px;
+ margin:12px 0;
+ display:flex;justify-content:space-between;
+ align-items:center;gap:10px;flex-wrap:wrap;
+}
+.forum-item strong{color:#54baff}
+.forum-item button{
+ background:#168ce0;color:white;border:0;
+ border-radius:7px;padding:9px 15px;
+ font-family:Tahoma;cursor:pointer;
+}
+.forum-item button:hover{background:#0873c0}
+.back{margin-bottom:20px}
 footer{
- text-align:center;
- padding:25px;
- background:#0c1e35;
- color:#8faac5;
+ text-align:center;padding:25px;
+ background:#0c1e35;color:#8faac5;
 }
-.forum-preview{
- max-width:650px;
- margin:auto;
- background:#102640;
- border:1px solid #1b4c73;
- border-radius:14px;
- padding:25px;
-}
-.forum-preview p{color:#b7cce2}
 </style>
 </head>
 
@@ -134,13 +98,16 @@ footer{
 <header>
  <div class="logo">⚡ STORM</div>
  <nav>
-  <a href="#home">خانه</a>
-  <a href="#shop">فروشگاه</a>
-  <a href="#support">پشتیبانی</a>
-  <a href="#panel">پنل شخصی</a>
-  <a href="forum.html">فروم</a>
+  <a href="#home" onclick="showHome()">خانه</a>
+  <a href="#shop" onclick="showHome()">فروشگاه</a>
+  <a href="#support" onclick="showHome()">پشتیبانی</a>
+  <a href="#panel" onclick="showHome()">پنل شخصی</a>
+  <a href="#forum" onclick="openForum()">فروم</a>
  </nav>
 </header>
+
+<!-- صفحه اصلی -->
+<main id="homePage">
 
 <div class="hero" id="home">
  <h1>STORM MTA</h1>
@@ -150,146 +117,163 @@ footer{
 </div>
 
 <section id="shop">
- <h2>💎 فروشگاه Storm Coin</h2>
+<h2>💎 فروشگاه Storm Coin</h2>
 
- <div class="cards">
+<div class="cards">
 
-  <div class="card">
-   <div class="coin">💎</div>
-   <h3>۵۰۰ کوین</h3>
-   <div class="price">۷٬۵۰۰ تومان</div>
-   <a class="btn" href="#support">خرید</a>
-  </div>
+<div class="card"><div class="coin">💎</div><h3>۵۰۰ کوین</h3><div class="price">۷٬۵۰۰ تومان</div><a class="btn" href="#support">خرید</a></div>
 
-  <div class="card">
-   <div class="coin">💎</div>
-   <h3>۱۰۰۰ کوین</h3>
-   <div class="price">۱۵٬۰۰۰ تومان</div>
-   <a class="btn" href="#support">خرید</a>
-  </div>
+<div class="card"><div class="coin">💎</div><h3>۱۰۰۰ کوین</h3><div class="price">۱۵٬۰۰۰ تومان</div><a class="btn" href="#support">خرید</a></div>
 
-  <div class="card">
-   <div class="coin">💎</div>
-   <h3>۲۰۰۰ کوین</h3>
-   <div class="price">۳۰٬۰۰۰ تومان</div>
-   <a class="btn" href="#support">خرید</a>
-  </div>
+<div class="card"><div class="coin">💎</div><h3>۲۰۰۰ کوین</h3><div class="price">۳۰٬۰۰۰ تومان</div><a class="btn" href="#support">خرید</a></div>
 
-  <div class="card">
-   <div class="coin">💎</div>
-   <h3>۵۰۰۰ کوین</h3>
-   <div class="price">۷۵٬۰۰۰ تومان</div>
-   <a class="btn" href="#support">خرید</a>
-  </div>
+<div class="card"><div class="coin">💎</div><h3>۵۰۰۰ کوین</h3><div class="price">۷۵٬۰۰۰ تومان</div><a class="btn" href="#support">خرید</a></div>
 
-  <div class="card">
-   <div class="coin">💎</div>
-   <h3>۱۰۰۰۰ کوین</h3>
-   <div class="price">۱۵۰٬۰۰۰ تومان</div>
-   <a class="btn" href="#support">خرید</a>
-  </div>
+<div class="card"><div class="coin">💎</div><h3>۱۰۰۰۰ کوین</h3><div class="price">۱۵۰٬۰۰۰ تومان</div><a class="btn" href="#support">خرید</a></div>
 
-  <div class="card">
-   <div class="coin">💎</div>
-   <h3>۲۰۰۰۰ کوین</h3>
-   <div class="price">۳۰۰٬۰۰۰ تومان</div>
-   <a class="btn" href="#support">خرید</a>
-  </div>
+<div class="card"><div class="coin">💎</div><h3>۲۰۰۰۰ کوین</h3><div class="price">۳۰۰٬۰۰۰ تومان</div><a class="btn" href="#support">خرید</a></div>
 
-  <div class="card">
-   <div class="coin">💎</div>
-   <h3>۴۰۰۰۰ کوین</h3>
-   <div class="price">۶۰۰٬۰۰۰ تومان</div>
-   <a class="btn" href="#support">خرید</a>
-  </div>
+<div class="card"><div class="coin">💎</div><h3>۴۰۰۰۰ کوین</h3><div class="price">۶۰۰٬۰۰۰ تومان</div><a class="btn" href="#support">خرید</a></div>
 
-  <div class="card">
-   <div class="coin">💎</div>
-   <h3>۵۰۰۰۰ کوین</h3>
-   <div class="price">۷۵۰٬۰۰۰ تومان</div>
-   <a class="btn" href="#support">خرید</a>
-  </div>
+<div class="card"><div class="coin">💎</div><h3>۵۰۰۰۰ کوین</h3><div class="price">۷۵۰٬۰۰۰ تومان</div><a class="btn" href="#support">خرید</a></div>
 
-  <div class="card">
-   <div class="coin">💎</div>
-   <h3>۱۰۰۰۰۰ کوین</h3>
-   <div class="price">۱٬۵۰۰٬۰۰۰ تومان</div>
-   <a class="btn" href="#support">خرید</a>
-  </div>
+<div class="card"><div class="coin">💎</div><h3>۱۰۰۰۰۰ کوین</h3><div class="price">۱٬۵۰۰٬۰۰۰ تومان</div><a class="btn" href="#support">خرید</a></div>
 
-  <div class="card">
-   <div class="coin">💎</div>
-   <h3>۱۲۰۰۰۰ کوین</h3>
-   <div class="price">۱٬۸۰۰٬۰۰۰ تومان</div>
-   <a class="btn" href="#support">خرید</a>
-  </div>
+<div class="card"><div class="coin">💎</div><h3>۱۲۰۰۰۰ کوین</h3><div class="price">۱٬۸۰۰٬۰۰۰ تومان</div><a class="btn" href="#support">خرید</a></div>
 
-  <div class="card">
-   <div class="coin">💎</div>
-   <h3>۲۰۰۰۰۰ کوین</h3>
-   <div class="price">۳٬۰۰۰٬۰۰۰ تومان</div>
-   <a class="btn" href="#support">خرید</a>
-  </div>
+<div class="card"><div class="coin">💎</div><h3>۲۰۰۰۰۰ کوین</h3><div class="price">۳٬۰۰۰٬۰۰۰ تومان</div><a class="btn" href="#support">خرید</a></div>
 
- </div>
+</div>
 
- <p style="color:#8faac5;margin-top:25px">
- نرخ هر ۱۰۰۰ کوین: ۱۵٬۰۰۰ تومان
- </p>
-
- <p style="color:#ffbd65;font-size:13px">
- خرید آنلاین فعلاً فعال نیست؛ برای خرید با پشتیبانی هماهنگ کنید.
- </p>
+<p style="color:#8faac5;margin-top:25px">
+نرخ هر ۱۰۰۰ کوین: ۱۵٬۰۰۰ تومان
+</p>
+<p class="status">خرید آنلاین فعلاً فعال نیست؛ برای خرید با پشتیبانی هماهنگ کنید.</p>
 </section>
 
 <section id="support">
- <h2>🎧 پشتیبانی STORM</h2>
- <div class="support-box">
-  <div class="support-icon">💬</div>
-  <h3>ارتباط با مدیریت</h3>
-  <p style="color:#8faac5">
-   برای خرید کوین و دریافت پشتیبانی
-   از طریق روبیکا با ما در ارتباط باشید.
-  </p>
-  <div class="rubika-id">@abolfazlarefi303</div>
-  <a class="btn"
-   href="https://rubika.ir/abolfazlarefi303"
-   target="_blank"
-   rel="noopener noreferrer">
-   ورود به پشتیبانی روبیکا
-  </a>
- </div>
+<h2>🎧 پشتیبانی STORM</h2>
+<div class="box support-box">
+<div style="font-size:50px">💬</div>
+<h3>ارتباط با مدیریت</h3>
+<p style="color:#8faac5">برای خرید کوین و دریافت پشتیبانی از طریق روبیکا با ما در ارتباط باشید.</p>
+<div class="rubika-id">@abolfazlarefi303</div>
+<a class="btn" href="https://rubika.ir/abolfazlarefi303" target="_blank" rel="noopener noreferrer">ورود به پشتیبانی روبیکا</a>
+</div>
 </section>
 
-<section id="panel" class="panel-section">
- <h2>👤 پنل شخصی STORM</h2>
- <h3>ورود به حساب کاربری</h3>
- <p style="color:#8faac5;font-size:13px">
-  با اطلاعات اکانت قبلی خود در سرور وارد شوید.
- </p>
+<section id="panel">
+<h2>👤 پنل شخصی STORM</h2>
+<h3>ورود به حساب کاربری</h3>
+<p style="color:#8faac5;font-size:13px">با اطلاعات اکانت قبلی خود در سرور وارد شوید.</p>
 
- <form id="loginForm">
-  <input type="text" id="username"
-   placeholder="نام کاربری در سرور"
-   autocomplete="username" required>
-
-  <input type="password" id="password"
-   placeholder="رمز عبور سرور"
-   autocomplete="current-password" required>
-
-  <button type="submit">ورود به پنل</button>
- </form>
-
- <p id="panelMessage">
-  اتصال به سرور هنوز فعال نشده است.
- </p>
+<form id="loginForm">
+<input type="text" placeholder="نام کاربری در سرور" autocomplete="username" required>
+<input type="password" placeholder="رمز عبور سرور" autocomplete="current-password" required>
+<button class="btn" type="submit">ورود به پنل</button>
+</form>
+<p id="panelMessage" class="status">اتصال به سرور هنوز فعال نشده است.</p>
 </section>
+</main>
+
+<!-- صفحه فروم -->
+<main id="forumPage" class="forum-page">
+
+<section>
+<h2>⚡ STORM FORUM</h2>
+<p style="color:#8faac5">انجمن رسمی و خصوصی سرور استورم</p>
+
+<div class="box" style="max-width:650px;margin:25px auto">
+<div style="font-size:40px">🔒</div>
+<h3>دسترسی محدود به انجمن</h3>
+<p style="color:#b7cce2;line-height:2">
+برای دسترسی به فروم ابتدا باید حساب کاربری سرور خود را از طریق پنل شخصی تأیید کنید.
+</p>
+<a class="btn" href="#panel" onclick="showHome()">ورود به پنل شخصی</a>
+<p class="status">احراز هویت سرور هنوز فعال نشده است.</p>
+</div>
+
+<div class="forum-list">
+
+<div class="box">
+<h3>👥 فکشن‌ها و شغل‌ها</h3>
+<p style="color:#8faac5">برای مشاهده شغل‌های سرور انتخاب کنید.</p>
+
+<div class="forum-item">
+<strong>🚕 Taxi</strong>
+<button onclick="comingSoon()">ورود</button>
+</div>
+
+<div class="forum-item">
+<strong>🔧 Mechanic</strong>
+<button onclick="comingSoon()">ورود</button>
+</div>
+
+<div class="forum-item">
+<strong>👮 Police</strong>
+<button onclick="comingSoon()">ورود</button>
+</div>
+
+<div class="forum-item">
+<strong>🚑 Medic</strong>
+<button onclick="comingSoon()">ورود</button>
+</div>
+
+<div class="forum-item">
+<strong>⭐ Sheriff</strong>
+<button onclick="comingSoon()">ورود</button>
+</div>
+
+<div class="forum-item">
+<strong>🌐 Storm International</strong>
+<button onclick="comingSoon()">ورود</button>
+</div>
+</div>
+
+<div class="box">
+<h3>📨 درخواست‌های فکشن</h3>
+
+<div class="forum-item"><strong>📝 درخواست عضویت</strong><button onclick="comingSoon()">به‌زودی</button></div>
+<div class="forum-item"><strong>📅 درخواست مرخصی</strong><button onclick="comingSoon()">به‌زودی</button></div>
+<div class="forum-item"><strong>📤 درخواست استعفا</strong><button onclick="comingSoon()">به‌زودی</button></div>
+<div class="forum-item"><strong>⚠️ اخطارها</strong><button onclick="comingSoon()">به‌زودی</button></div>
+<div class="forum-item"><strong>📋 گزارش کار</strong><button onclick="comingSoon()">به‌زودی</button></div>
+</div>
+
+<div class="box">
+<h3>🔐 مدیریت انجمن</h3>
+<p style="color:#8faac5;line-height:2">
+دسترسی مدیریت فقط برای مالک سایت و مدیرانی که مالک تعیین می‌کند در نظر گرفته شده است.
+</p>
+<span class="status">سیستم مدیریت به‌زودی فعال می‌شود.</span>
+</div>
+
+</div>
+
+<button class="btn back" onclick="showHome()">بازگشت به سایت</button>
+</section>
+</main>
 
 <footer>
 © 2026 STORM MTA | THE STORM IS COMING ⚡
 </footer>
 
 <script>
+function openForum(){
+ document.getElementById("homePage").style.display="none";
+ document.getElementById("forumPage").classList.add("active");
+ window.scrollTo(0,0);
+}
+
+function showHome(){
+ document.getElementById("homePage").style.display="block";
+ document.getElementById("forumPage").classList.remove("active");
+}
+
+function comingSoon(){
+ alert("این بخش به‌زودی در STORM MTA فعال می‌شود.");
+}
+
 document.getElementById("loginForm")
 .addEventListener("submit",function(e){
  e.preventDefault();
