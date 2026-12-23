@@ -8,8 +8,26 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#071426;color:white;font-family:Tahoma,sans-serif}
-header{background:#0b1d35;padding:18px;text-align:center;border-bottom:2px solid #168cff}
+header{background:#0b1d35;padding:18px;text-align:center;border-bottom:2px solid #168cff;position:relative}
 .logo{font-size:30px;font-weight:bold;color:#39aaff}
+.menu-button{
+ position:absolute;left:15px;top:15px;
+ width:44px;height:42px;padding:0;
+ font-size:25px;border-radius:9px;
+}
+.menu{
+ position:absolute;top:65px;left:12px;
+ width:220px;background:#0d213b;
+ border:1px solid #168cff;border-radius:12px;
+ padding:10px;z-index:100;
+ box-shadow:0 8px 25px #0009;
+ text-align:right;
+}
+.menu button{
+ display:block;width:100%;margin:5px 0;
+ text-align:right;background:#102b4b;
+}
+.menu.hidden{display:none!important}
 nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:15px}
 button,.navbtn{background:#12345a;color:white;border:1px solid #168cff;padding:11px 16px;border-radius:9px;cursor:pointer;font-family:Tahoma;text-decoration:none}
 button:hover,.navbtn:hover{background:#087bd1}
@@ -37,6 +55,16 @@ footer{text-align:center;padding:25px;color:#8caac8;border-top:1px solid #174b7b
 <body>
 
 <header>
+ <button class="menu-button" onclick="toggleMenu()" aria-label="باز کردن منو">☰</button>
+ <div id="mainMenu" class="menu hidden">
+  <button onclick="menuGo('homePage')">🏠 خانه</button>
+  <button onclick="menuSection('store')">🛒 فروشگاه</button>
+  <button onclick="menuSection('support')">📞 پشتیبانی</button>
+  <button onclick="menuSection('panel')">👤 پنل شخصی</button>
+  <button onclick="menuGo('forumPage')">💬 فروم</button>
+  <button onclick="menuGo('newsPage')">📰 اخبار</button>
+  <button onclick="menuGo('adminsPage')">🔐 ادمین‌ها</button>
+ </div>
  <div class="logo">⚡ STORM MTA</div>
  <nav>
   <button onclick="showPage('homePage')">خانه</button>
@@ -49,7 +77,6 @@ footer{text-align:center;padding:25px;color:#8caac8;border-top:1px solid #174b7b
  </nav>
 </header>
 
-<!-- صفحه اصلی -->
 <div id="homePage" class="container">
  <div class="hero">
   <h1>STORM MTA</h1>
@@ -95,20 +122,10 @@ footer{text-align:center;padding:25px;color:#8caac8;border-top:1px solid #174b7b
  </section>
 </div>
 
-<!-- صفحه فروم -->
 <div id="forumPage" class="container hidden">
  <button class="back" onclick="showPage('homePage')">⬅ بازگشت به خانه</button>
- <div class="section">
-  <h2>⚡ STORM FORUM</h2>
-  <p>انجمن رسمی استورم ام‌تی‌ای</p>
-  <p class="small">دسترسی اعضا پس از اتصال به سرور فعال خواهد شد.</p>
- </div>
-
- <div class="section">
-  <h2>👥 ۱. فکشن‌ها و شغل‌ها</h2>
-  <div id="factionList" class="grid"></div>
- </div>
-
+ <div class="section"><h2>⚡ STORM FORUM</h2><p>انجمن رسمی استورم ام‌تی‌ای</p><p class="small">دسترسی اعضا پس از اتصال به سرور فعال خواهد شد.</p></div>
+ <div class="section"><h2>👥 ۱. فکشن‌ها و شغل‌ها</h2><div id="factionList" class="grid"></div></div>
  <div class="section">
   <h2>📨 ۲. درخواست عضویت فکشن</h2>
   <p>فکشن موردنظر را انتخاب و دلیل درخواست را بنویسید.</p>
@@ -117,18 +134,8 @@ footer{text-align:center;padding:25px;color:#8caac8;border-top:1px solid #174b7b
   <button onclick="submitJoinRequest()">ارسال درخواست عضویت</button>
   <p id="joinMessage" class="small"></p>
  </div>
-
- <div class="section">
-  <h2>📜 ۳. قوانین فکشن‌ها</h2>
-  <div id="factionRulesList" class="grid"></div>
- </div>
-
- <div class="section">
-  <h2>🔐 ۴. مدیریت انجمن</h2>
-  <p>ساختار تیم مدیریت استورم</p>
-  <button onclick="openAdmins()">ورود به بخش ادمین‌ها</button>
- </div>
-
+ <div class="section"><h2>📜 ۳. قوانین فکشن‌ها</h2><div id="factionRulesList" class="grid"></div></div>
+ <div class="section"><h2>🔐 ۴. مدیریت انجمن</h2><p>ساختار تیم مدیریت استورم</p><button onclick="openAdmins()">ورود به بخش ادمین‌ها</button></div>
  <div class="section">
   <h2>📋 ۵. گزارش کار</h2>
   <p>گزارش فعالیت خود را برای فکشن مربوطه آماده کنید.</p>
@@ -138,52 +145,30 @@ footer{text-align:center;padding:25px;color:#8caac8;border-top:1px solid #174b7b
   <button onclick="submitWorkReport()">ارسال گزارش کار</button>
   <p id="reportMessage" class="small"></p>
  </div>
-
- <div class="section">
-  <h2>⚖️ ۶. قوانین سرور</h2>
-  <p>قوانین عمومی و رسمی سرور استورم</p>
-  <button onclick="openServerRules()">مشاهده قوانین سرور</button>
- </div>
+ <div class="section"><h2>⚖️ ۶. قوانین سرور</h2><p>قوانین عمومی و رسمی سرور استورم</p><button onclick="openServerRules()">مشاهده قوانین سرور</button></div>
 </div>
 
-<!-- صفحه فکشن -->
 <div id="factionPage" class="container hidden">
  <button class="back" onclick="openForum()">⬅ بازگشت به فروم</button>
- <div class="section">
-  <h2 id="factionTitle"></h2>
-  <div class="coming">به‌زودی</div>
- </div>
+ <div class="section"><h2 id="factionTitle"></h2><div class="coming">به‌زودی</div></div>
 </div>
 
-<!-- صفحه قوانین فکشن -->
 <div id="oneRulePage" class="container hidden">
  <button class="back" onclick="openForum()">⬅ بازگشت به فروم</button>
- <div class="section">
-  <h2 id="oneRuleTitle"></h2>
-  <div class="coming">قوانین این فکشن به‌زودی منتشر می‌شود.</div>
- </div>
+ <div class="section"><h2 id="oneRuleTitle"></h2><div class="coming">قوانین این فکشن به‌زودی منتشر می‌شود.</div></div>
 </div>
 
-<!-- صفحه قوانین سرور -->
 <div id="serverRulesPage" class="container hidden">
  <button class="back" onclick="openForum()">⬅ بازگشت به فروم</button>
- <div class="section">
-  <h2>⚖️ قوانین سرور STORM MTA</h2>
-  <div class="coming">به‌زودی</div>
- </div>
+ <div class="section"><h2>⚖️ قوانین سرور STORM MTA</h2><div class="coming">به‌زودی</div></div>
 </div>
 
-<!-- صفحه اخبار -->
 <div id="newsPage" class="container hidden">
  <button class="back" onclick="showPage('homePage')">⬅ بازگشت به خانه</button>
- <div class="section">
-  <h2>📰 STORM NEWS</h2>
-  <p>اخبار و اطلاعیه‌های رسمی سرور استورم</p>
-  <div class="coming">به‌زودی</div>
- </div>
+ <div class="section"><h2>📰 STORM NEWS</h2><p>اخبار و اطلاعیه‌های رسمی سرور استورم</p><div class="coming">به‌زودی</div></div>
 </div>
 
-<!-- صفحه مستقل ادمین‌ها -->
+<!-- صفحه ادمین‌ها -->
 <div id="adminsPage" class="container hidden">
  <button class="back" onclick="openForum()">⬅ بازگشت به فروم</button>
  <div class="section">
@@ -248,43 +233,38 @@ footer{text-align:center;padding:25px;color:#8caac8;border-top:1px solid #174b7b
  </div>
 </div>
 
-<footer>
- © 2026 STORM MTA | تمام حقوق محفوظ است ⚡
-</footer>
+<footer>© 2026 STORM MTA | تمام حقوق محفوظ است ⚡</footer>
 
 <script>
-const factions=[
- "Taxi",
- "Mechanic",
- "Police",
- "Medic",
- "Sheriff",
- "Storm International"
-];
+const factions=["Taxi","Mechanic","Police","Medic","Sheriff","Storm International"];
 
-const pageIds=[
- "homePage",
- "forumPage",
- "factionPage",
- "oneRulePage",
- "serverRulesPage",
- "newsPage",
- "adminsPage"
-];
+const pageIds=["homePage","forumPage","factionPage","oneRulePage","serverRulesPage","newsPage","adminsPage"];
 
 function showPage(id){
- pageIds.forEach(page=>{
-  document.getElementById(page).classList.add("hidden");
- });
+ pageIds.forEach(page=>document.getElementById(page).classList.add("hidden"));
  document.getElementById(id).classList.remove("hidden");
+ closeMenu();
  window.scrollTo(0,0);
+}
+
+function toggleMenu(){
+ document.getElementById("mainMenu").classList.toggle("hidden");
+}
+
+function closeMenu(){
+ document.getElementById("mainMenu").classList.add("hidden");
+}
+
+function menuGo(id){showPage(id)}
+
+function menuSection(id){
+ showPage("homePage");
+ setTimeout(()=>document.getElementById(id).scrollIntoView({behavior:"smooth"}),50);
 }
 
 function goSection(id){
  showPage("homePage");
- setTimeout(()=>{
-  document.getElementById(id).scrollIntoView({behavior:"smooth"});
- },50);
+ setTimeout(()=>document.getElementById(id).scrollIntoView({behavior:"smooth"}),50);
 }
 
 function openForum(){showPage("forumPage")}
@@ -303,19 +283,8 @@ function createFactionButtons(){
  const report=document.getElementById("reportFaction");
 
  factions.forEach(name=>{
-  list.innerHTML+=`
-   <div class="card">
-    <h3>${name}</h3>
-    <button onclick="openFaction('${name}')">ورود به فکشن</button>
-   </div>`;
-
-  rules.innerHTML+=`
-   <div class="card">
-    <h3>${name}</h3>
-    <p class="small">قوانین اختصاصی این فکشن</p>
-    <button onclick="openOneRule('${name}')">مشاهده قوانین</button>
-   </div>`;
-
+  list.innerHTML+=`<div class="card"><h3>${name}</h3><button onclick="openFaction('${name}')">ورود به فکشن</button></div>`;
+  rules.innerHTML+=`<div class="card"><h3>${name}</h3><p class="small">قوانین اختصاصی این فکشن</p><button onclick="openOneRule('${name}')">مشاهده قوانین</button></div>`;
   join.innerHTML+=`<option value="${name}">${name}</option>`;
   report.innerHTML+=`<option value="${name}">${name}</option>`;
  });
@@ -335,11 +304,7 @@ function submitJoinRequest(){
  const faction=document.getElementById("joinFaction").value;
  const reason=document.getElementById("joinReason").value.trim();
  const msg=document.getElementById("joinMessage");
-
- if(!faction||!reason){
-  msg.innerText="لطفاً فکشن و دلیل درخواست را وارد کنید.";
-  return;
- }
+ if(!faction||!reason){msg.innerText="لطفاً فکشن و دلیل درخواست را وارد کنید.";return}
  msg.innerText="اتصال به سرور فعال نیست؛ درخواست ثبت نشد.";
 }
 
@@ -348,11 +313,7 @@ function submitWorkReport(){
  const username=document.getElementById("reportUsername").value.trim();
  const report=document.getElementById("reportText").value.trim();
  const msg=document.getElementById("reportMessage");
-
- if(!faction||!username||!report){
-  msg.innerText="لطفاً تمام قسمت‌ها را تکمیل کنید.";
-  return;
- }
+ if(!faction||!username||!report){msg.innerText="لطفاً تمام قسمت‌ها را تکمیل کنید.";return}
  msg.innerText="اتصال به سرور فعال نیست؛ گزارش ثبت نشد.";
 }
 
@@ -360,11 +321,7 @@ function loginPanel(){
  const user=document.getElementById("panelUser").value.trim();
  const pass=document.getElementById("panelPass").value;
  const msg=document.getElementById("panelMessage");
-
- if(!user||!pass){
-  msg.innerText="نام کاربری و رمز عبور را وارد کنید.";
-  return;
- }
+ if(!user||!pass){msg.innerText="نام کاربری و رمز عبور را وارد کنید.";return}
  msg.innerText="اتصال پنل به سرور هنوز فعال نشده است.";
 }
 
@@ -372,6 +329,14 @@ function buyCoin(amount){
  alert("برای خرید "+amount+" کوین با پشتیبانی روبیکا ارتباط بگیرید.");
  window.open("https://rubika.ir/abolfazlarefi303","_blank");
 }
+
+document.addEventListener("click",function(event){
+ const menu=document.getElementById("mainMenu");
+ const button=document.querySelector(".menu-button");
+ if(!menu.contains(event.target)&&!button.contains(event.target)){
+  closeMenu();
+ }
+});
 
 createFactionButtons();
 </script>
