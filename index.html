@@ -4,111 +4,36 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>STORM MTA | وب‌سایت رسمی</title>
-
+<title>STORM MTA | Official Website</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- background:#071426;
- color:#fff;
- font-family:Tahoma,sans-serif;
-}
-header{
- background:#0b1d35;
- padding:18px;
- text-align:center;
- border-bottom:2px solid #168cff;
-}
-.logo{
- font-size:30px;
- font-weight:bold;
- color:#39aaff;
-}
-nav{
- display:flex;
- justify-content:center;
- flex-wrap:wrap;
- gap:8px;
- margin-top:15px;
-}
-button,a.navbtn{
- background:#12345a;
- color:white;
- border:1px solid #168cff;
- padding:11px 16px;
- border-radius:9px;
- cursor:pointer;
- text-decoration:none;
- font-family:Tahoma;
-}
-button:hover,a.navbtn:hover{background:#087bd1}
-.container{
- width:92%;
- max-width:1000px;
- margin:25px auto;
-}
-.hero{
- text-align:center;
- padding:65px 15px;
- background:linear-gradient(135deg,#102d50,#071426);
- border:1px solid #168cff;
- border-radius:15px;
-}
+body{margin:0;background:#071426;color:white;font-family:Tahoma,sans-serif}
+header{background:#0b1d35;padding:18px;text-align:center;border-bottom:2px solid #168cff}
+.logo{font-size:30px;font-weight:bold;color:#39aaff}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:15px}
+button,.navbtn{background:#12345a;color:white;border:1px solid #168cff;padding:11px 16px;border-radius:9px;cursor:pointer;font-family:Tahoma;text-decoration:none}
+button:hover,.navbtn:hover{background:#087bd1}
+.container{width:92%;max-width:1000px;margin:25px auto}
+.hero{text-align:center;padding:65px 15px;background:linear-gradient(135deg,#102d50,#071426);border:1px solid #168cff;border-radius:15px}
 .hero h1{font-size:35px;color:#39aaff}
 .hero p{color:#b9d8f5}
-.section{
- background:#0d213b;
- border:1px solid #174b7b;
- padding:20px;
- border-radius:12px;
- margin:20px 0;
-}
+.section{background:#0d213b;border:1px solid #174b7b;padding:20px;border-radius:12px;margin:20px 0}
 h2{color:#39aaff}
-.card{
- background:#102b4b;
- padding:16px;
- border-radius:10px;
- border:1px solid #225b91;
- margin:12px 0;
-}
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
- gap:12px;
-}
-input,textarea,select{
- width:100%;
- padding:12px;
- margin:8px 0;
- background:#071426;
- color:white;
- border:1px solid #2475b5;
- border-radius:7px;
- font-family:Tahoma;
-}
-textarea{min-height:100px}
+.card{background:#102b4b;padding:16px;border-radius:10px;border:1px solid #225b91;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
 .price{color:#45b8ff;font-size:19px;font-weight:bold}
 .small{color:#a9c5df;font-size:13px}
 .hidden{display:none!important}
-.coming{
- text-align:center;
- padding:40px 10px;
- color:#54baff;
- font-size:25px;
- font-weight:bold;
-}
+.coming{text-align:center;padding:40px 10px;color:#54baff;font-size:25px;font-weight:bold}
 .back{margin-bottom:15px}
-footer{
- text-align:center;
- padding:25px;
- color:#8caac8;
- border-top:1px solid #174b7b;
- margin-top:35px;
-}
+input,textarea,select{width:100%;padding:12px;margin:8px 0;background:#071426;color:white;border:1px solid #2475b5;border-radius:7px;font-family:Tahoma}
+textarea{min-height:100px}
+.team-details{margin-top:15px;border-top:1px solid #225b91;padding-top:10px}
+.team-details li{margin:12px 0;color:#d7eaff}
+.team-details li span{display:block;color:#9ebbd7;font-size:13px;margin-top:5px}
+footer{text-align:center;padding:25px;color:#8caac8;border-top:1px solid #174b7b;margin-top:35px}
 </style>
 </head>
-
 <body>
 
 <header>
@@ -120,12 +45,12 @@ footer{
   <button onclick="goSection('panel')">پنل شخصی</button>
   <button onclick="openForum()">فروم</button>
   <button onclick="openNews()">اخبار</button>
+  <button onclick="openAdmins()">ادمین‌ها</button>
  </nav>
 </header>
 
 <!-- صفحه اصلی -->
 <div id="homePage" class="container">
-
  <div class="hero">
   <h1>STORM MTA</h1>
   <h3>THE STORM IS COMING</h3>
@@ -134,81 +59,31 @@ footer{
   <button onclick="openForum()">ورود به فروم</button>
  </div>
 
- <!-- فروشگاه -->
  <section id="store" class="section">
   <h2>🛒 فروشگاه استورم</h2>
   <p class="small">هر ۱۰۰۰ استورم کوین: ۱۵,۰۰۰ تومان</p>
-
   <div class="grid">
-   <div class="card">
-    <h3>۵۰۰ کوین</h3>
-    <p class="price">۷,۵۰۰ تومان</p>
-    <button onclick="buyCoin('500')">خرید</button>
-   </div>
-   <div class="card">
-    <h3>۱۰۰۰ کوین</h3>
-    <p class="price">۱۵,۰۰۰ تومان</p>
-    <button onclick="buyCoin('1000')">خرید</button>
-   </div>
-   <div class="card">
-    <h3>۲۰۰۰ کوین</h3>
-    <p class="price">۳۰,۰۰۰ تومان</p>
-    <button onclick="buyCoin('2000')">خرید</button>
-   </div>
-   <div class="card">
-    <h3>۵۰۰۰ کوین</h3>
-    <p class="price">۷۵,۰۰۰ تومان</p>
-    <button onclick="buyCoin('5000')">خرید</button>
-   </div>
-   <div class="card">
-    <h3>۱۰,۰۰۰ کوین</h3>
-    <p class="price">۱۵۰,۰۰۰ تومان</p>
-    <button onclick="buyCoin('10000')">خرید</button>
-   </div>
-   <div class="card">
-    <h3>۲۰,۰۰۰ کوین</h3>
-    <p class="price">۳۰۰,۰۰۰ تومان</p>
-    <button onclick="buyCoin('20000')">خرید</button>
-   </div>
-   <div class="card">
-    <h3>۴۰,۰۰۰ کوین</h3>
-    <p class="price">۶۰۰,۰۰۰ تومان</p>
-    <button onclick="buyCoin('40000')">خرید</button>
-   </div>
-   <div class="card">
-    <h3>۵۰,۰۰۰ کوین</h3>
-    <p class="price">۷۵۰,۰۰۰ تومان</p>
-    <button onclick="buyCoin('50000')">خرید</button>
-   </div>
-   <div class="card">
-    <h3>۱۰۰,۰۰۰ کوین</h3>
-    <p class="price">۱,۵۰۰,۰۰۰ تومان</p>
-    <button onclick="buyCoin('100000')">خرید</button>
-   </div>
-   <div class="card">
-    <h3>۱۲۰,۰۰۰ کوین</h3>
-    <p class="price">۱,۸۰۰,۰۰۰ تومان</p>
-    <button onclick="buyCoin('120000')">خرید</button>
-   </div>
-   <div class="card">
-    <h3>۲۰۰,۰۰۰ کوین</h3>
-    <p class="price">۳,۰۰۰,۰۰۰ تومان</p>
-    <button onclick="buyCoin('200000')">خرید</button>
-   </div>
+   <div class="card"><h3>۵۰۰ کوین</h3><p class="price">۷,۵۰۰ تومان</p><button onclick="buyCoin('500')">خرید</button></div>
+   <div class="card"><h3>۱۰۰۰ کوین</h3><p class="price">۱۵,۰۰۰ تومان</p><button onclick="buyCoin('1000')">خرید</button></div>
+   <div class="card"><h3>۲۰۰۰ کوین</h3><p class="price">۳۰,۰۰۰ تومان</p><button onclick="buyCoin('2000')">خرید</button></div>
+   <div class="card"><h3>۵۰۰۰ کوین</h3><p class="price">۷۵,۰۰۰ تومان</p><button onclick="buyCoin('5000')">خرید</button></div>
+   <div class="card"><h3>۱۰,۰۰۰ کوین</h3><p class="price">۱۵۰,۰۰۰ تومان</p><button onclick="buyCoin('10000')">خرید</button></div>
+   <div class="card"><h3>۲۰,۰۰۰ کوین</h3><p class="price">۳۰۰,۰۰۰ تومان</p><button onclick="buyCoin('20000')">خرید</button></div>
+   <div class="card"><h3>۴۰,۰۰۰ کوین</h3><p class="price">۶۰۰,۰۰۰ تومان</p><button onclick="buyCoin('40000')">خرید</button></div>
+   <div class="card"><h3>۵۰,۰۰۰ کوین</h3><p class="price">۷۵۰,۰۰۰ تومان</p><button onclick="buyCoin('50000')">خرید</button></div>
+   <div class="card"><h3>۱۰۰,۰۰۰ کوین</h3><p class="price">۱,۵۰۰,۰۰۰ تومان</p><button onclick="buyCoin('100000')">خرید</button></div>
+   <div class="card"><h3>۱۲۰,۰۰۰ کوین</h3><p class="price">۱,۸۰۰,۰۰۰ تومان</p><button onclick="buyCoin('120000')">خرید</button></div>
+   <div class="card"><h3>۲۰۰,۰۰۰ کوین</h3><p class="price">۳,۰۰۰,۰۰۰ تومان</p><button onclick="buyCoin('200000')">خرید</button></div>
   </div>
  </section>
 
- <!-- پشتیبانی -->
  <section id="support" class="section">
   <h2>📞 پشتیبانی</h2>
   <p>برای ارتباط با پشتیبانی استورم از طریق روبیکا اقدام کنید.</p>
   <p>آیدی: @abolfazlarefi303</p>
-  <a class="navbtn" href="https://rubika.ir/abolfazlarefi303" target="_blank">
-   ورود به پشتیبانی روبیکا
-  </a>
+  <a class="navbtn" href="https://rubika.ir/abolfazlarefi303" target="_blank">ورود به پشتیبانی روبیکا</a>
  </section>
 
- <!-- پنل شخصی -->
  <section id="panel" class="section">
   <h2>👤 پنل شخصی</h2>
   <p>برای ورود اطلاعات اکانت سرور خود را وارد کنید.</p>
@@ -218,17 +93,15 @@ footer{
   <p id="panelMessage" class="small"></p>
   <p class="small">اتصال پنل به سرور هنوز فعال نشده است.</p>
  </section>
-
 </div>
 
 <!-- صفحه فروم -->
 <div id="forumPage" class="container hidden">
  <button class="back" onclick="showPage('homePage')">⬅ بازگشت به خانه</button>
-
  <div class="section">
   <h2>⚡ STORM FORUM</h2>
   <p>انجمن رسمی استورم ام‌تی‌ای</p>
-  <p class="small">دسترسی واقعی اعضا پس از اتصال به سرور فعال خواهد شد.</p>
+  <p class="small">دسترسی اعضا پس از اتصال به سرور فعال خواهد شد.</p>
  </div>
 
  <div class="section">
@@ -238,10 +111,8 @@ footer{
 
  <div class="section">
   <h2>📨 ۲. درخواست عضویت فکشن</h2>
-  <p>فکشن موردنظر خود را انتخاب کنید و دلیل درخواست را بنویسید.</p>
-  <select id="joinFaction">
-   <option value="">انتخاب فکشن</option>
-  </select>
+  <p>فکشن موردنظر را انتخاب و دلیل درخواست را بنویسید.</p>
+  <select id="joinFaction"><option value="">انتخاب فکشن</option></select>
   <textarea id="joinReason" placeholder="دلیل درخواست عضویت..."></textarea>
   <button onclick="submitJoinRequest()">ارسال درخواست عضویت</button>
   <p id="joinMessage" class="small"></p>
@@ -254,20 +125,14 @@ footer{
 
  <div class="section">
   <h2>🔐 ۴. مدیریت انجمن</h2>
-  <p>این بخش مخصوص مالک سایت و مدیرانی است که مالک تعیین می‌کند.</p>
-  <div class="card">
-   <p>مدیریت کاربران، مدیران و دسترسی فکشن‌ها</p>
-   <button onclick="comingSoon()">ورود به مدیریت انجمن</button>
-   <p id="managementMessage" class="small"></p>
-  </div>
+  <p>ساختار تیم مدیریت استورم</p>
+  <button onclick="openAdmins()">ورود به بخش ادمین‌ها</button>
  </div>
 
  <div class="section">
   <h2>📋 ۵. گزارش کار</h2>
   <p>گزارش فعالیت خود را برای فکشن مربوطه آماده کنید.</p>
-  <select id="reportFaction">
-   <option value="">انتخاب فکشن</option>
-  </select>
+  <select id="reportFaction"><option value="">انتخاب فکشن</option></select>
   <input id="reportUsername" placeholder="نام کاربری در سرور">
   <textarea id="reportText" placeholder="توضیحات گزارش کار..."></textarea>
   <button onclick="submitWorkReport()">ارسال گزارش کار</button>
@@ -292,19 +157,10 @@ footer{
 
 <!-- صفحه قوانین فکشن -->
 <div id="oneRulePage" class="container hidden">
- <button class="back" onclick="openFactionRules()">⬅ بازگشت به قوانین فکشن‌ها</button>
+ <button class="back" onclick="openForum()">⬅ بازگشت به فروم</button>
  <div class="section">
   <h2 id="oneRuleTitle"></h2>
   <div class="coming">قوانین این فکشن به‌زودی منتشر می‌شود.</div>
- </div>
-</div>
-
-<!-- صفحه فهرست قوانین -->
-<div id="factionRulesPage" class="container hidden">
- <button class="back" onclick="openForum()">⬅ بازگشت به فروم</button>
- <div class="section">
-  <h2>📜 قوانین فکشن‌ها</h2>
-  <div id="rulesPageList" class="grid"></div>
  </div>
 </div>
 
@@ -327,12 +183,77 @@ footer{
  </div>
 </div>
 
+<!-- صفحه مستقل ادمین‌ها -->
+<div id="adminsPage" class="container hidden">
+ <button class="back" onclick="openForum()">⬅ بازگشت به فروم</button>
+ <div class="section">
+  <h2>⚡ STORM ADMINISTRATION</h2>
+  <p>ساختار رسمی تیم مدیریت استورم</p>
+  <p class="small">برای مشاهده جزئیات هر تیم، روی دکمه مربوطه بزنید.</p>
+ </div>
+
+ <div class="section">
+  <h2>👑 Management Team</h2>
+  <p class="small">تیم مدیریت کل سرور</p>
+  <button onclick="toggleTeam('managementDetails')">مشاهده جزئیات</button>
+  <div id="managementDetails" class="team-details hidden">
+   <ul>
+    <li>Founder<span>بنیان‌گذار سرور و بالاترین مقام مجموعه</span></li>
+    <li>Server Manager<span>مدیریت کلی امور سرور</span></li>
+    <li>Server Supervisor<span>نظارت بر عملکرد بخش‌های سرور</span></li>
+    <li>Server Support<span>پشتیبانی و رسیدگی به مشکلات سرور</span></li>
+    <li>Manager<span>مدیریت امور محول‌شده در مجموعه</span></li>
+   </ul>
+  </div>
+ </div>
+
+ <div class="section">
+  <h2>🏢 Faction Team</h2>
+  <p class="small">تیم نظارت و مدیریت فکشن‌ها</p>
+  <button onclick="toggleTeam('factionDetails')">مشاهده جزئیات</button>
+  <div id="factionDetails" class="team-details hidden">
+   <ul>
+    <li>Faction Manager<span>مدیریت کلی فکشن‌ها و مسئولان آن‌ها</span></li>
+    <li>Faction Supervisor<span>نظارت بر فعالیت و عملکرد فکشن‌ها</span></li>
+    <li>Faction Advisor<span>ارائه راهنمایی و مشاوره به فکشن‌ها</span></li>
+   </ul>
+  </div>
+ </div>
+
+ <div class="section">
+  <h2>🛡️ Staff Team</h2>
+  <p class="small">تیم اجرایی و رسیدگی به کاربران</p>
+  <button onclick="toggleTeam('staffDetails')">مشاهده جزئیات</button>
+  <div id="staffDetails" class="team-details hidden">
+   <ul>
+    <li>Admin<span>رسیدگی به امور مدیریتی و اجرای قوانین</span></li>
+    <li>Moderator<span>نظارت بر رفتار کاربران و نظم مجموعه</span></li>
+    <li>Helper Manager<span>مدیریت و نظارت بر تیم راهنماها</span></li>
+    <li>Helper<span>راهنمایی بازیکنان و پاسخ به پرسش‌ها</span></li>
+   </ul>
+  </div>
+ </div>
+
+ <div class="section">
+  <h2>🎬 Content Team</h2>
+  <p class="small">تیم تولید و انتشار محتوای استورم</p>
+  <button onclick="toggleTeam('contentDetails')">مشاهده جزئیات</button>
+  <div id="contentDetails" class="team-details hidden">
+   <ul>
+    <li>Content Manager<span>مدیریت برنامه‌ها و فعالیت‌های تولید محتوا</span></li>
+    <li>Director<span>هدایت و برنامه‌ریزی پروژه‌های محتوایی</span></li>
+    <li>Editor<span>تدوین و آماده‌سازی محتوای تصویری و ویدیویی</span></li>
+   </ul>
+  </div>
+ </div>
+</div>
+
 <footer>
  © 2026 STORM MTA | تمام حقوق محفوظ است ⚡
 </footer>
 
 <script>
-const factions = [
+const factions=[
  "Taxi",
  "Mechanic",
  "Police",
@@ -341,14 +262,14 @@ const factions = [
  "Storm International"
 ];
 
-const pageIds = [
+const pageIds=[
  "homePage",
  "forumPage",
  "factionPage",
  "oneRulePage",
- "factionRulesPage",
  "serverRulesPage",
- "newsPage"
+ "newsPage",
+ "adminsPage"
 ];
 
 function showPage(id){
@@ -366,44 +287,37 @@ function goSection(id){
  },50);
 }
 
-function openForum(){
- showPage("forumPage");
-}
+function openForum(){showPage("forumPage")}
+function openNews(){showPage("newsPage")}
+function openAdmins(){showPage("adminsPage")}
+function openServerRules(){showPage("serverRulesPage")}
 
-function openNews(){
- showPage("newsPage");
+function toggleTeam(id){
+ document.getElementById(id).classList.toggle("hidden");
 }
 
 function createFactionButtons(){
- const list = document.getElementById("factionList");
- const rules = document.getElementById("factionRulesList");
- const rulesPage = document.getElementById("rulesPageList");
- const join = document.getElementById("joinFaction");
- const report = document.getElementById("reportFaction");
+ const list=document.getElementById("factionList");
+ const rules=document.getElementById("factionRulesList");
+ const join=document.getElementById("joinFaction");
+ const report=document.getElementById("reportFaction");
 
  factions.forEach(name=>{
-  list.innerHTML += `
+  list.innerHTML+=`
    <div class="card">
     <h3>${name}</h3>
     <button onclick="openFaction('${name}')">ورود به فکشن</button>
    </div>`;
 
-  rules.innerHTML += `
+  rules.innerHTML+=`
    <div class="card">
     <h3>${name}</h3>
     <p class="small">قوانین اختصاصی این فکشن</p>
     <button onclick="openOneRule('${name}')">مشاهده قوانین</button>
    </div>`;
 
-  rulesPage.innerHTML += `
-   <div class="card">
-    <h3>${name}</h3>
-    <p class="small">قوانین این فکشن به‌زودی منتشر خواهد شد.</p>
-    <button onclick="openOneRule('${name}')">مشاهده</button>
-   </div>`;
-
-  join.innerHTML += `<option value="${name}">${name}</option>`;
-  report.innerHTML += `<option value="${name}">${name}</option>`;
+  join.innerHTML+=`<option value="${name}">${name}</option>`;
+  report.innerHTML+=`<option value="${name}">${name}</option>`;
  });
 }
 
@@ -412,17 +326,9 @@ function openFaction(name){
  showPage("factionPage");
 }
 
-function openFactionRules(){
- showPage("factionRulesPage");
-}
-
 function openOneRule(name){
  document.getElementById("oneRuleTitle").innerText="قوانین فکشن "+name;
  showPage("oneRulePage");
-}
-
-function openServerRules(){
- showPage("serverRulesPage");
 }
 
 function submitJoinRequest(){
@@ -430,11 +336,11 @@ function submitJoinRequest(){
  const reason=document.getElementById("joinReason").value.trim();
  const msg=document.getElementById("joinMessage");
 
- if(!faction || !reason){
+ if(!faction||!reason){
   msg.innerText="لطفاً فکشن و دلیل درخواست را وارد کنید.";
   return;
  }
- msg.innerText="اتصال به سرور هنوز فعال نشده است؛ درخواست ثبت نشد.";
+ msg.innerText="اتصال به سرور فعال نیست؛ درخواست ثبت نشد.";
 }
 
 function submitWorkReport(){
@@ -443,11 +349,11 @@ function submitWorkReport(){
  const report=document.getElementById("reportText").value.trim();
  const msg=document.getElementById("reportMessage");
 
- if(!faction || !username || !report){
+ if(!faction||!username||!report){
   msg.innerText="لطفاً تمام قسمت‌ها را تکمیل کنید.";
   return;
  }
- msg.innerText="اتصال به سرور هنوز فعال نشده است؛ گزارش ثبت نشد.";
+ msg.innerText="اتصال به سرور فعال نیست؛ گزارش ثبت نشد.";
 }
 
 function loginPanel(){
@@ -455,7 +361,7 @@ function loginPanel(){
  const pass=document.getElementById("panelPass").value;
  const msg=document.getElementById("panelMessage");
 
- if(!user || !pass){
+ if(!user||!pass){
   msg.innerText="نام کاربری و رمز عبور را وارد کنید.";
   return;
  }
@@ -467,13 +373,7 @@ function buyCoin(amount){
  window.open("https://rubika.ir/abolfazlarefi303","_blank");
 }
 
-function comingSoon(){
- document.getElementById("managementMessage").innerText=
- "بخش مدیریت پس از راه‌اندازی سیستم دسترسی فعال می‌شود.";
-}
-
 createFactionButtons();
 </script>
-
 </body>
 </html>
