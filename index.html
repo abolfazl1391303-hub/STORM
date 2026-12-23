@@ -10,21 +10,32 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
- margin:0;background:#071426;color:white;
+ margin:0;
+ background:#071426;
+ color:white;
  font-family:Tahoma,sans-serif;
 }
 header{
- background:#0c1e35;padding:18px 6%;
- display:flex;justify-content:space-between;
- align-items:center;flex-wrap:wrap;
+ background:#0c1e35;
+ padding:18px 6%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
  border-bottom:1px solid #168ce0;
 }
 .logo{font-size:27px;font-weight:bold;color:#35aaff}
 nav{display:flex;gap:15px;flex-wrap:wrap}
-nav a{color:white;text-decoration:none;font-size:14px}
+nav a{
+ color:white;
+ text-decoration:none;
+ font-size:14px;
+ cursor:pointer;
+}
 nav a:hover{color:#35aaff}
 .hero{
- text-align:center;padding:65px 15px;
+ text-align:center;
+ padding:65px 15px;
  background:radial-gradient(circle,#123b65,#071426 70%);
 }
 .hero h1{font-size:42px;color:#35aaff}
@@ -37,58 +48,89 @@ h2{color:#35aaff;margin-bottom:28px}
  gap:16px;
 }
 .card,.box{
- background:#102640;border:1px solid #1b4c73;
- border-radius:14px;padding:22px 15px;
+ background:#102640;
+ border:1px solid #1b4c73;
+ border-radius:14px;
+ padding:22px 15px;
 }
 .card h3{color:#54baff}
 .coin{font-size:35px}
-.price{font-size:20px;font-weight:bold;color:#45c2ff}
+.price{
+ font-size:20px;
+ font-weight:bold;
+ color:#45c2ff;
+}
 .btn{
- display:inline-block;padding:11px 20px;
- background:#168ce0;color:white;border:0;
- border-radius:8px;margin-top:12px;
- text-decoration:none;cursor:pointer;
+ display:inline-block;
+ padding:11px 20px;
+ background:#168ce0;
+ color:white;
+ border:0;
+ border-radius:8px;
+ margin-top:12px;
+ text-decoration:none;
+ cursor:pointer;
  font-family:Tahoma,sans-serif;
 }
 .btn:hover{background:#0873c0}
 input,textarea,select{
- display:block;width:90%;max-width:350px;
- margin:12px auto;padding:13px;
- border-radius:9px;border:1px solid #168cff;
- background:#071426;color:white;
+ display:block;
+ width:90%;
+ max-width:350px;
+ margin:12px auto;
+ padding:13px;
+ border-radius:9px;
+ border:1px solid #168cff;
+ background:#071426;
+ color:white;
  font-family:Tahoma,sans-serif;
 }
 textarea{min-height:100px}
 .support-box{max-width:450px;margin:auto}
 .rubika-id{
- direction:ltr;color:#54baff;
- font-size:21px;font-weight:bold;margin:20px;
+ direction:ltr;
+ color:#54baff;
+ font-size:21px;
+ font-weight:bold;
+ margin:20px;
 }
 .status{color:#ffbd65;font-size:13px}
 .forum-page{display:none;min-height:70vh}
 .forum-page.active{display:block}
 .forum-list{
- max-width:750px;margin:auto;
+ max-width:750px;
+ margin:auto;
  text-align:right;
 }
 .forum-item{
- background:#102640;border:1px solid #1b4c73;
- border-radius:12px;padding:18px;
+ background:#102640;
+ border:1px solid #1b4c73;
+ border-radius:12px;
+ padding:18px;
  margin:12px 0;
- display:flex;justify-content:space-between;
- align-items:center;gap:10px;flex-wrap:wrap;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ flex-wrap:wrap;
 }
 .forum-item strong{color:#54baff}
 .forum-item button{
- background:#168ce0;color:white;border:0;
- border-radius:7px;padding:9px 15px;
- font-family:Tahoma;cursor:pointer;
+ background:#168ce0;
+ color:white;
+ border:0;
+ border-radius:7px;
+ padding:9px 15px;
+ font-family:Tahoma;
+ cursor:pointer;
 }
 .forum-item button:hover{background:#0873c0}
 .back{margin-bottom:20px}
 footer{
- text-align:center;padding:25px;
- background:#0c1e35;color:#8faac5;
+ text-align:center;
+ padding:25px;
+ background:#0c1e35;
+ color:#8faac5;
 }
 </style>
 </head>
@@ -97,12 +139,13 @@ footer{
 
 <header>
  <div class="logo">⚡ STORM</div>
+
  <nav>
-  <a href="#home" onclick="showHome()">خانه</a>
-  <a href="#shop" onclick="showHome()">فروشگاه</a>
-  <a href="#support" onclick="showHome()">پشتیبانی</a>
-  <a href="#panel" onclick="showHome()">پنل شخصی</a>
-  <a href="#forum" onclick="openForum()">فروم</a>
+  <a href="#" onclick="showHome('home');return false;">خانه</a>
+  <a href="#" onclick="showHome('shop');return false;">فروشگاه</a>
+  <a href="#" onclick="showHome('support');return false;">پشتیبانی</a>
+  <a href="#" onclick="showHome('panel');return false;">پنل شخصی</a>
+  <a href="#" onclick="openForum();return false;">فروم</a>
  </nav>
 </header>
 
@@ -113,7 +156,7 @@ footer{
  <h1>STORM MTA</h1>
  <p>THE STORM IS COMING ⚡</p>
  <p>فروشگاه رسمی استورم</p>
- <a class="btn" href="#shop">ورود به فروشگاه</a>
+ <button class="btn" onclick="showHome('shop')">ورود به فروشگاه</button>
 </div>
 
 <section id="shop">
@@ -121,27 +164,27 @@ footer{
 
 <div class="cards">
 
-<div class="card"><div class="coin">💎</div><h3>۵۰۰ کوین</h3><div class="price">۷٬۵۰۰ تومان</div><a class="btn" href="#support">خرید</a></div>
+<div class="card"><div class="coin">💎</div><h3>۵۰۰ کوین</h3><div class="price">۷٬۵۰۰ تومان</div><a class="btn" href="#support" onclick="showHome('support');return false;">خرید</a></div>
 
-<div class="card"><div class="coin">💎</div><h3>۱۰۰۰ کوین</h3><div class="price">۱۵٬۰۰۰ تومان</div><a class="btn" href="#support">خرید</a></div>
+<div class="card"><div class="coin">💎</div><h3>۱۰۰۰ کوین</h3><div class="price">۱۵٬۰۰۰ تومان</div><a class="btn" href="#support" onclick="showHome('support');return false;">خرید</a></div>
 
-<div class="card"><div class="coin">💎</div><h3>۲۰۰۰ کوین</h3><div class="price">۳۰٬۰۰۰ تومان</div><a class="btn" href="#support">خرید</a></div>
+<div class="card"><div class="coin">💎</div><h3>۲۰۰۰ کوین</h3><div class="price">۳۰٬۰۰۰ تومان</div><a class="btn" href="#support" onclick="showHome('support');return false;">خرید</a></div>
 
-<div class="card"><div class="coin">💎</div><h3>۵۰۰۰ کوین</h3><div class="price">۷۵٬۰۰۰ تومان</div><a class="btn" href="#support">خرید</a></div>
+<div class="card"><div class="coin">💎</div><h3>۵۰۰۰ کوین</h3><div class="price">۷۵٬۰۰۰ تومان</div><a class="btn" href="#support" onclick="showHome('support');return false;">خرید</a></div>
 
-<div class="card"><div class="coin">💎</div><h3>۱۰۰۰۰ کوین</h3><div class="price">۱۵۰٬۰۰۰ تومان</div><a class="btn" href="#support">خرید</a></div>
+<div class="card"><div class="coin">💎</div><h3>۱۰۰۰۰ کوین</h3><div class="price">۱۵۰٬۰۰۰ تومان</div><a class="btn" href="#support" onclick="showHome('support');return false;">خرید</a></div>
 
-<div class="card"><div class="coin">💎</div><h3>۲۰۰۰۰ کوین</h3><div class="price">۳۰۰٬۰۰۰ تومان</div><a class="btn" href="#support">خرید</a></div>
+<div class="card"><div class="coin">💎</div><h3>۲۰۰۰۰ کوین</h3><div class="price">۳۰۰٬۰۰۰ تومان</div><a class="btn" href="#support" onclick="showHome('support');return false;">خرید</a></div>
 
-<div class="card"><div class="coin">💎</div><h3>۴۰۰۰۰ کوین</h3><div class="price">۶۰۰٬۰۰۰ تومان</div><a class="btn" href="#support">خرید</a></div>
+<div class="card"><div class="coin">💎</div><h3>۴۰۰۰۰ کوین</h3><div class="price">۶۰۰٬۰۰۰ تومان</div><a class="btn" href="#support" onclick="showHome('support');return false;">خرید</a></div>
 
-<div class="card"><div class="coin">💎</div><h3>۵۰۰۰۰ کوین</h3><div class="price">۷۵۰٬۰۰۰ تومان</div><a class="btn" href="#support">خرید</a></div>
+<div class="card"><div class="coin">💎</div><h3>۵۰۰۰۰ کوین</h3><div class="price">۷۵۰٬۰۰۰ تومان</div><a class="btn" href="#support" onclick="showHome('support');return false;">خرید</a></div>
 
-<div class="card"><div class="coin">💎</div><h3>۱۰۰۰۰۰ کوین</h3><div class="price">۱٬۵۰۰٬۰۰۰ تومان</div><a class="btn" href="#support">خرید</a></div>
+<div class="card"><div class="coin">💎</div><h3>۱۰۰۰۰۰ کوین</h3><div class="price">۱٬۵۰۰٬۰۰۰ تومان</div><a class="btn" href="#support" onclick="showHome('support');return false;">خرید</a></div>
 
-<div class="card"><div class="coin">💎</div><h3>۱۲۰۰۰۰ کوین</h3><div class="price">۱٬۸۰۰٬۰۰۰ تومان</div><a class="btn" href="#support">خرید</a></div>
+<div class="card"><div class="coin">💎</div><h3>۱۲۰۰۰۰ کوین</h3><div class="price">۱٬۸۰۰٬۰۰۰ تومان</div><a class="btn" href="#support" onclick="showHome('support');return false;">خرید</a></div>
 
-<div class="card"><div class="coin">💎</div><h3>۲۰۰۰۰۰ کوین</h3><div class="price">۳٬۰۰۰٬۰۰۰ تومان</div><a class="btn" href="#support">خرید</a></div>
+<div class="card"><div class="coin">💎</div><h3>۲۰۰۰۰۰ کوین</h3><div class="price">۳٬۰۰۰٬۰۰۰ تومان</div><a class="btn" href="#support" onclick="showHome('support');return false;">خرید</a></div>
 
 </div>
 
@@ -156,27 +199,42 @@ footer{
 <div class="box support-box">
 <div style="font-size:50px">💬</div>
 <h3>ارتباط با مدیریت</h3>
-<p style="color:#8faac5">برای خرید کوین و دریافت پشتیبانی از طریق روبیکا با ما در ارتباط باشید.</p>
+<p style="color:#8faac5">
+برای خرید کوین و دریافت پشتیبانی از طریق روبیکا با ما در ارتباط باشید.
+</p>
 <div class="rubika-id">@abolfazlarefi303</div>
-<a class="btn" href="https://rubika.ir/abolfazlarefi303" target="_blank" rel="noopener noreferrer">ورود به پشتیبانی روبیکا</a>
+<a class="btn"
+ href="https://rubika.ir/abolfazlarefi303"
+ target="_blank"
+ rel="noopener noreferrer">
+ورود به پشتیبانی روبیکا
+</a>
 </div>
 </section>
 
 <section id="panel">
 <h2>👤 پنل شخصی STORM</h2>
 <h3>ورود به حساب کاربری</h3>
-<p style="color:#8faac5;font-size:13px">با اطلاعات اکانت قبلی خود در سرور وارد شوید.</p>
+<p style="color:#8faac5;font-size:13px">
+با اطلاعات اکانت قبلی خود در سرور وارد شوید.
+</p>
 
 <form id="loginForm">
-<input type="text" placeholder="نام کاربری در سرور" autocomplete="username" required>
-<input type="password" placeholder="رمز عبور سرور" autocomplete="current-password" required>
+<input type="text" placeholder="نام کاربری در سرور"
+ autocomplete="username" required>
+<input type="password" placeholder="رمز عبور سرور"
+ autocomplete="current-password" required>
 <button class="btn" type="submit">ورود به پنل</button>
 </form>
-<p id="panelMessage" class="status">اتصال به سرور هنوز فعال نشده است.</p>
+
+<p id="panelMessage" class="status">
+اتصال به سرور هنوز فعال نشده است.
+</p>
 </section>
+
 </main>
 
-<!-- صفحه فروم -->
+<!-- فروم داخل همان فایل -->
 <main id="forumPage" class="forum-page">
 
 <section>
@@ -189,7 +247,9 @@ footer{
 <p style="color:#b7cce2;line-height:2">
 برای دسترسی به فروم ابتدا باید حساب کاربری سرور خود را از طریق پنل شخصی تأیید کنید.
 </p>
-<a class="btn" href="#panel" onclick="showHome()">ورود به پنل شخصی</a>
+<button class="btn" onclick="showHome('panel')">
+ورود به پنل شخصی
+</button>
 <p class="status">احراز هویت سرور هنوز فعال نشده است.</p>
 </div>
 
@@ -199,38 +259,15 @@ footer{
 <h3>👥 فکشن‌ها و شغل‌ها</h3>
 <p style="color:#8faac5">برای مشاهده شغل‌های سرور انتخاب کنید.</p>
 
-<div class="forum-item">
-<strong>🚕 Taxi</strong>
-<button onclick="comingSoon()">ورود</button>
+<div class="forum-item"><strong>🚕 Taxi</strong><button onclick="comingSoon()">ورود</button></div>
+<div class="forum-item"><strong>🔧 Mechanic</strong><button onclick="comingSoon()">ورود</button></div>
+<div class="forum-item"><strong>👮 Police</strong><button onclick="comingSoon()">ورود</button></div>
+<div class="forum-item"><strong>🚑 Medic</strong><button onclick="comingSoon()">ورود</button></div>
+<div class="forum-item"><strong>⭐ Sheriff</strong><button onclick="comingSoon()">ورود</button></div>
+<div class="forum-item"><strong>🌐 Storm International</strong><button onclick="comingSoon()">ورود</button></div>
 </div>
 
-<div class="forum-item">
-<strong>🔧 Mechanic</strong>
-<button onclick="comingSoon()">ورود</button>
-</div>
-
-<div class="forum-item">
-<strong>👮 Police</strong>
-<button onclick="comingSoon()">ورود</button>
-</div>
-
-<div class="forum-item">
-<strong>🚑 Medic</strong>
-<button onclick="comingSoon()">ورود</button>
-</div>
-
-<div class="forum-item">
-<strong>⭐ Sheriff</strong>
-<button onclick="comingSoon()">ورود</button>
-</div>
-
-<div class="forum-item">
-<strong>🌐 Storm International</strong>
-<button onclick="comingSoon()">ورود</button>
-</div>
-</div>
-
-<div class="box">
+<div class="box" style="margin-top:20px">
 <h3>📨 درخواست‌های فکشن</h3>
 
 <div class="forum-item"><strong>📝 درخواست عضویت</strong><button onclick="comingSoon()">به‌زودی</button></div>
@@ -240,7 +277,7 @@ footer{
 <div class="forum-item"><strong>📋 گزارش کار</strong><button onclick="comingSoon()">به‌زودی</button></div>
 </div>
 
-<div class="box">
+<div class="box" style="margin-top:20px">
 <h3>🔐 مدیریت انجمن</h3>
 <p style="color:#8faac5;line-height:2">
 دسترسی مدیریت فقط برای مالک سایت و مدیرانی که مالک تعیین می‌کند در نظر گرفته شده است.
@@ -250,7 +287,10 @@ footer{
 
 </div>
 
-<button class="btn back" onclick="showHome()">بازگشت به سایت</button>
+<button class="btn back" onclick="showHome('home')">
+بازگشت به سایت
+</button>
+
 </section>
 </main>
 
@@ -265,9 +305,20 @@ function openForum(){
  window.scrollTo(0,0);
 }
 
-function showHome(){
- document.getElementById("homePage").style.display="block";
+function showHome(section){
  document.getElementById("forumPage").classList.remove("active");
+ document.getElementById("homePage").style.display="block";
+
+ window.scrollTo(0,0);
+
+ if(section){
+  setTimeout(function(){
+   const target=document.getElementById(section);
+   if(target){
+    target.scrollIntoView({behavior:"smooth"});
+   }
+  },100);
+ }
 }
 
 function comingSoon(){
