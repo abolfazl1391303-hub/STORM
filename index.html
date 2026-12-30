@@ -1,1 +1,275 @@
 
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STORM MTA</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ background:#050914;
+ color:#fff;
+ font-family:Tahoma,Arial,sans-serif;
+ min-height:100vh;
+}
+header{
+ height:70px;
+ background:#080f20;
+ border-bottom:1px solid #087bff;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:0 20px;
+ position:sticky;
+ top:0;
+ z-index:5;
+}
+.brand{font-size:21px;font-weight:bold;color:#168cff}
+.menu-btn{
+ background:#102442;
+ color:#fff;
+ border:1px solid #168cff;
+ border-radius:8px;
+ font-size:25px;
+ padding:5px 13px;
+ cursor:pointer;
+}
+.sidebar{
+ position:fixed;
+ top:70px;
+ right:-280px;
+ width:260px;
+ height:calc(100vh - 70px);
+ background:#091326;
+ border-left:1px solid #087bff;
+ padding:20px;
+ transition:.3s;
+ z-index:10;
+ overflow-y:auto;
+}
+.sidebar.open{right:0}
+.sidebar button{
+ width:100%;
+ display:block;
+ margin-bottom:10px;
+ padding:14px;
+ background:#101f38;
+ border:1px solid #183d6c;
+ color:white;
+ border-radius:8px;
+ text-align:right;
+ font-size:15px;
+ cursor:pointer;
+}
+.sidebar button:hover{background:#0758a8}
+main{min-height:calc(100vh - 70px);padding:25px}
+.page{display:none;max-width:950px;margin:35px auto}
+.page.active{display:block}
+.home{
+ min-height:70vh;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+}
+.home h1{
+ font-size:clamp(38px,8vw,75px);
+ color:#168cff;
+ text-shadow:0 0 25px #006dff;
+}
+.home p{font-size:18px;margin-top:18px;color:#b8d9ff}
+h2{color:#168cff;margin-bottom:25px}
+.card{
+ background:#0c1930;
+ border:1px solid #17477b;
+ border-radius:12px;
+ padding:20px;
+ margin:12px 0;
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+ gap:14px;
+}
+.price{color:#55adff;font-weight:bold;margin:12px 0}
+.action{
+ background:#087bff;
+ color:white;
+ border:0;
+ border-radius:7px;
+ padding:10px 16px;
+ cursor:pointer;
+}
+input,textarea{
+ width:100%;
+ padding:12px;
+ margin:8px 0 15px;
+ background:#071225;
+ border:1px solid #24558a;
+ border-radius:7px;
+ color:white;
+}
+textarea{min-height:100px}
+.muted{color:#a8b8ce;line-height:2}
+.back{
+ background:#142640;
+ color:white;
+ border:1px solid #2462a0;
+ border-radius:7px;
+ padding:9px 15px;
+ cursor:pointer;
+ margin-bottom:20px;
+}
+@media(max-width:600px){
+ header{padding:0 12px}
+ main{padding:15px}
+ .page{margin:20px auto}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <button class="menu-btn" onclick="toggleMenu()">☰</button>
+ <div class="brand">STORM MTA</div>
+</header>
+
+<nav class="sidebar" id="sidebar">
+ <button onclick="showPage('home')">صفحه اصلی</button>
+ <button onclick="showPage('shop')">فروشگاه Storm Coin</button>
+ <button onclick="showPage('forum')">فروم</button>
+ <button onclick="showPage('factions')">فکشن‌ها</button>
+ <button onclick="showPage('news')">اخبار</button>
+ <button onclick="showPage('team')">تیم مدیریت</button>
+ <button onclick="showPage('panel')">پنل کاربری</button>
+</nav>
+
+<main>
+
+<section id="home" class="page active">
+ <div class="home">
+  <h1>STORM MTA</h1>
+  <p>سروری برای تجربه بهتر</p>
+ </div>
+</section>
+
+<section id="shop" class="page">
+ <button class="back" onclick="showPage('home')">بازگشت</button>
+ <h2>فروشگاه Storm Coin</h2>
+ <p class="muted">قیمت هر ۱۰۰۰ استورم کوین: ۱۵,۰۰۰ تومان</p>
+ <div class="grid" id="shopItems"></div>
+</section>
+
+<section id="forum" class="page">
+ <button class="back" onclick="showPage('home')">بازگشت</button>
+ <h2>فروم STORM</h2>
+ <div class="card">
+  <h3>انجمن عمومی</h3>
+  <p class="muted">محل گفت‌وگو و ارتباط بازیکنان سرور.</p>
+ </div>
+ <div class="card">
+  <h3>بحث و گفت‌وگو</h3>
+  <p class="muted">موضوعات و گفت‌وگوهای مربوط به سرور.</p>
+ </div>
+ <p class="muted">سیستم ارسال و ذخیره پست‌ها در نسخه نمایشی فعال نیست.</p>
+</section>
+
+<section id="factions" class="page">
+ <button class="back" onclick="showPage('home')">بازگشت</button>
+ <h2>فکشن‌های سرور</h2>
+ <div class="grid">
+  <div class="card">🚕 Taxi</div>
+  <div class="card">🔧 Mechanic</div>
+  <div class="card">🚔 Police</div>
+  <div class="card">🚑 Medic</div>
+  <div class="card">⭐ Sheriff</div>
+  <div class="card">🌐 Storm International</div>
+ </div>
+</section>
+
+<section id="news" class="page">
+ <button class="back" onclick="showPage('home')">بازگشت</button>
+ <h2>اخبار STORM MTA</h2>
+ <div class="card">
+  <h3>به STORM MTA خوش آمدید!</h3>
+  <p class="muted">اخبار و اطلاعیه‌های جدید سرور در این قسمت منتشر خواهند شد.</p>
+ </div>
+</section>
+
+<section id="team" class="page">
+ <button class="back" onclick="showPage('home')">بازگشت</button>
+ <h2>تیم مدیریت</h2>
+ <div class="grid">
+  <div class="card">Management Team</div>
+  <div class="card">Faction Team</div>
+  <div class="card">Staff Team</div>
+  <div class="card">Content Team</div>
+ </div>
+</section>
+
+<section id="panel" class="page">
+ <button class="back" onclick="showPage('home')">بازگشت</button>
+ <h2>پنل کاربری</h2>
+ <div class="card">
+  <p class="muted">برای ورود به پنل، اطلاعات حساب کاربری خود را وارد کنید.</p>
+  <label>نام کاربری</label>
+  <input type="text" placeholder="نام کاربری">
+  <label>رمز عبور</label>
+  <input type="password" placeholder="رمز عبور">
+  <button class="action" onclick="alert('ورود واقعی نیازمند اتصال به سرور است.')">ورود</button>
+  <p class="muted">این فرم فعلاً نمایشی است و ورود واقعی فعال نیست.</p>
+ </div>
+</section>
+
+</main>
+
+<script>
+function toggleMenu(){
+ document.getElementById('sidebar').classList.toggle('open');
+}
+
+function showPage(id){
+ document.querySelectorAll('.page').forEach(page=>{
+  page.classList.remove('active');
+ });
+ document.getElementById(id).classList.add('active');
+ document.getElementById('sidebar').classList.remove('open');
+ window.scrollTo(0,0);
+}
+
+const packages=[
+ [500,7500],
+ [1000,15000],
+ [2000,30000],
+ [5000,75000],
+ [10000,150000],
+ [20000,300000],
+ [40000,600000],
+ [50000,750000],
+ [100000,1500000],
+ [120000,1800000],
+ [200000,3000000]
+];
+
+const shop=document.getElementById('shopItems');
+
+packages.forEach(([coins,price])=>{
+ const card=document.createElement('div');
+ card.className='card';
+ card.innerHTML=`
+  <h3>${coins.toLocaleString('en-US')} Storm Coin</h3>
+  <div class="price">${price.toLocaleString('en-US')} تومان</div>
+  <button class="action" onclick="alert('برای خرید واقعی باید سیستم پرداخت امن متصل شود.')">
+   خرید بسته
+  </button>
+ `;
+ shop.appendChild(card);
+});
+</script>
+
+</body>
+</html>
