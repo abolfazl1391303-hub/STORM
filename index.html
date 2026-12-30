@@ -1,5 +1,6 @@
+
 <!DOCTYPE html>
-<html lang="fa">
+<html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,829 +8,469 @@
 <title>STORM MTA 2.0</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: Arial, sans-serif;
-    background: #050914;
-    color: #fff;
-    overflow: hidden;
-}
-
-button, a {
-    font: inherit;
-}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#050914;color:white;overflow:hidden}
+button,input,textarea,select{font:inherit}
 
 /* INTRO */
-#intro {
-    position: fixed;
-    inset: 0;
-    z-index: 99999;
-    background:
-        radial-gradient(ellipse at 50% 100%, #10243b 0%, #07101e 42%, #010309 100%);
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: opacity 1.2s ease, visibility 1.2s ease;
+#intro{
+position:fixed;inset:0;z-index:99999;
+display:flex;align-items:center;justify-content:center;
+overflow:hidden;background:radial-gradient(ellipse at 50% 100%,#153b5b,#07101e 50%,#010309);
 }
-
-#intro.finished {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
+.clouds{
+position:absolute;inset:-15%;
+background:
+radial-gradient(ellipse at 20% 30%,#30445b 0%,transparent 30%),
+radial-gradient(ellipse at 70% 25%,#263c53 0%,transparent 35%),
+radial-gradient(ellipse at 50% 0%,#34485d 0%,transparent 35%);
+filter:blur(35px);animation:cloudMove 5s infinite alternate;
 }
-
-.cloud {
-    position: absolute;
-    width: 150%;
-    height: 65%;
-    top: -15%;
-    left: -25%;
-    background:
-        radial-gradient(ellipse at 20% 50%, #263b52 0%, transparent 35%),
-        radial-gradient(ellipse at 55% 35%, #192d43 0%, transparent 38%),
-        radial-gradient(ellipse at 85% 55%, #263c52 0%, transparent 35%);
-    filter: blur(35px);
-    opacity: .8;
-    animation: cloudMove 8s ease-in-out infinite alternate;
+@keyframes cloudMove{to{transform:translateX(35px) translateY(12px)}}
+#lightning{position:absolute;inset:0;width:100%;height:100%}
+#flash{position:absolute;inset:0;background:#bdeaff;opacity:0;pointer-events:none}
+#ground{
+position:absolute;bottom:0;width:100%;height:17%;
+background:linear-gradient(0deg,#01040a,#0b2741,transparent);
 }
-
-@keyframes cloudMove {
-    from { transform: translateX(-3%); }
-    to { transform: translateX(3%); }
+#logo{
+position:relative;z-index:5;opacity:0;transform:scale(.6);
+font-size:clamp(40px,10vw,105px);font-weight:900;
+letter-spacing:5px;direction:ltr;color:#e7f8ff;
+text-shadow:0 0 12px white,0 0 30px #00aaff,0 0 65px #007bff;
 }
-
-#lightning {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+#logo.show{animation:logoIn 1s forwards}
+@keyframes logoIn{to{opacity:1;transform:scale(1)}}
+#start{
+position:absolute;bottom:10%;z-index:10;padding:14px 30px;
+background:#071a30;color:#8edbff;border:1px solid #008cff;
+border-radius:8px;cursor:pointer;
 }
+#intro.hide{animation:fadeOut .8s forwards}
+@keyframes fadeOut{to{opacity:0;visibility:hidden}}
 
-#flash {
-    position: absolute;
-    inset: 0;
-    background: #b9eaff;
-    opacity: 0;
-    pointer-events: none;
+/* WEBSITE */
+#mainSite{display:none;min-height:100vh;background:#050914}
+#mainSite.visible{display:block}
+header{
+height:70px;position:sticky;top:0;z-index:100;
+background:#071225;border-bottom:1px solid #087bca;
+display:flex;align-items:center;justify-content:space-between;padding:0 20px
 }
-
-#ground {
-    position: absolute;
-    bottom: 0;
-    width: 100%;
-    height: 18%;
-    background:
-        linear-gradient(0deg, #02040a, transparent),
-        radial-gradient(ellipse at center, #123b60 0%, transparent 70%);
+.brand{font-size:22px;font-weight:900;color:#58bdff;letter-spacing:2px;direction:ltr}
+.menuBtn{
+width:43px;height:43px;background:#0c2540;color:#62caff;
+border:1px solid #087bca;border-radius:8px;font-size:23px;cursor:pointer
 }
-
-#logo {
-    position: relative;
-    z-index: 5;
-    opacity: 0;
-    transform: scale(.6);
-    font-size: clamp(42px, 10vw, 110px);
-    font-weight: 900;
-    letter-spacing: 7px;
-    color: #e5f8ff;
-    text-align: center;
-    text-shadow:
-        0 0 10px #fff,
-        0 0 25px #00aaff,
-        0 0 55px #008cff,
-        0 0 100px #0066ff;
+.sidebar{
+position:fixed;z-index:200;right:0;top:70px;width:270px;
+height:calc(100vh - 70px);padding:17px;background:#071225;
+border-left:1px solid #087bca;overflow-y:auto;
+transform:translateX(100%);transition:.3s
 }
-
-#logo.show {
-    animation: logoAppear 1.6s cubic-bezier(.2,.8,.2,1) forwards;
+.sidebar.open{transform:translateX(0)}
+.sidebar a{
+display:block;text-decoration:none;color:#c9e4f7;
+padding:13px;margin-bottom:7px;background:#0b1c33;
+border:1px solid #16334e;border-radius:7px
 }
-
-@keyframes logoAppear {
-    0% {
-        opacity: 0;
-        transform: scale(.5);
-        filter: blur(15px);
-    }
-    100% {
-        opacity: 1;
-        transform: scale(1);
-        filter: blur(0);
-    }
+.sidebar a:hover{border-color:#00aaff;background:#10345a}
+.content{max-width:1150px;margin:auto;padding:24px 17px 55px}
+.page{display:none}
+.page.active{display:block}
+.hero{
+min-height:330px;display:flex;flex-direction:column;
+justify-content:center;align-items:center;text-align:center;
+background:radial-gradient(ellipse,#123b63,#07172c 55%,#050914);
+border:1px solid #0874b5;border-radius:16px;padding:25px;margin-bottom:25px
 }
-
-#start {
-    position: absolute;
-    z-index: 10;
-    bottom: 12%;
-    padding: 15px 35px;
-    color: #a8e4ff;
-    background: #071a30;
-    border: 1px solid #008cff;
-    border-radius: 8px;
-    cursor: pointer;
-    box-shadow: 0 0 25px #007bff55;
-    transition: .3s;
+.hero h1{
+font-size:clamp(38px,8vw,75px);color:#68caff;
+text-shadow:0 0 30px #008cff;direction:ltr
 }
-
-#start:hover {
-    background: #10345a;
-    box-shadow: 0 0 35px #008cff;
+.hero p{color:#c1d9ed;margin-top:13px}
+.title{
+color:#58bdff;font-size:25px;margin:25px 0 15px;
+border-right:4px solid #008cff;padding-right:12px
 }
-
-/* MAIN WEBSITE */
-#mainSite {
-    display: none;
-    min-height: 100vh;
-    background: #050914;
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
+.card{
+background:linear-gradient(145deg,#0d2038,#07101f);
+border:1px solid #17456a;border-radius:12px;padding:19px;margin-bottom:12px
 }
-
-#mainSite.visible {
-    display: block;
+.card h3{color:#69caff;margin-bottom:12px}
+.card p{color:#bed0e1;line-height:1.9}
+.price{font-size:19px;color:#fff;font-weight:bold;margin:12px 0}
+.btn{
+border:0;border-radius:7px;padding:11px 17px;
+background:#087bca;color:white;cursor:pointer;margin-top:10px
 }
-
-header {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    height: 70px;
-    background: rgba(5, 12, 25, .96);
-    border-bottom: 1px solid #087bca;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 22px;
+.btn:hover{background:#079eff}
+input,textarea,select{
+width:100%;padding:12px;margin:8px 0;
+background:#081629;border:1px solid #245071;
+border-radius:7px;color:white;outline:none
 }
-
-.brand {
-    color: #48bdff;
-    font-size: 23px;
-    font-weight: 900;
-    letter-spacing: 2px;
-    text-shadow: 0 0 15px #008cff;
-}
-
-.menu-btn {
-    border: 1px solid #087bca;
-    background: #0a1a30;
-    color: #6bcaff;
-    font-size: 24px;
-    width: 43px;
-    height: 43px;
-    border-radius: 8px;
-    cursor: pointer;
-}
-
-.sidebar {
-    position: fixed;
-    z-index: 200;
-    top: 70px;
-    right: 0;
-    width: 270px;
-    height: calc(100vh - 70px);
-    padding: 20px;
-    background: #071225;
-    border-left: 1px solid #087bca;
-    transform: translateX(100%);
-    transition: transform .3s ease;
-    overflow-y: auto;
-}
-
-.sidebar.open {
-    transform: translateX(0);
-}
-
-.sidebar a {
-    display: block;
-    color: #c5dff4;
-    text-decoration: none;
-    padding: 13px;
-    margin-bottom: 7px;
-    border-radius: 7px;
-    background: #0b1c33;
-    border: 1px solid #122c49;
-}
-
-.sidebar a:hover {
-    color: #fff;
-    border-color: #00aaff;
-    background: #10345a;
-}
-
-.content {
-    max-width: 1150px;
-    margin: auto;
-    padding: 25px 18px 60px;
-}
-
-.page {
-    display: none;
-}
-
-.page.active {
-    display: block;
-}
-
-.hero {
-    min-height: 330px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    background:
-        radial-gradient(ellipse at center, #103a62 0%, #07172c 45%, #050914 80%);
-    border: 1px solid #075b96;
-    border-radius: 16px;
-    padding: 30px 15px;
-    margin-bottom: 25px;
-}
-
-.hero h1 {
-    font-size: clamp(35px, 8vw, 70px);
-    color: #69caff;
-    text-shadow: 0 0 25px #007bff;
-    margin-bottom: 15px;
-}
-
-.hero p {
-    color: #b5d7ee;
-    font-size: 16px;
-}
-
-.section-title {
-    color: #58bdff;
-    font-size: 25px;
-    margin: 25px 0 15px;
-    border-right: 4px solid #008cff;
-    padding-right: 12px;
-}
-
-.grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 15px;
-}
-
-.card {
-    background: linear-gradient(145deg, #0c1d34, #07101f);
-    border: 1px solid #17456a;
-    border-radius: 12px;
-    padding: 20px;
-    transition: .25s;
-}
-
-.card:hover {
-    transform: translateY(-4px);
-    border-color: #00aaff;
-    box-shadow: 0 0 20px #007bff22;
-}
-
-.card h3 {
-    color: #69caff;
-    margin-bottom: 12px;
-}
-
-.card p {
-    color: #b6c9dc;
-    line-height: 1.8;
-    margin-bottom: 12px;
-}
-
-.price {
-    color: #fff;
-    font-weight: bold;
-    font-size: 18px;
-}
-
-.primary-btn {
-    border: 0;
-    border-radius: 7px;
-    padding: 11px 17px;
-    background: #087bca;
-    color: white;
-    cursor: pointer;
-    margin-top: 10px;
-}
-
-.primary-btn:hover {
-    background: #079eff;
-}
-
-input, textarea, select {
-    width: 100%;
-    padding: 12px;
-    margin: 8px 0;
-    background: #081629;
-    border: 1px solid #245071;
-    border-radius: 7px;
-    color: white;
-    outline: none;
-}
-
-textarea {
-    min-height: 110px;
-    resize: vertical;
-}
-
-.info {
-    color: #b5cce0;
-    line-height: 2;
-}
-
-footer {
-    text-align: center;
-    padding: 25px;
-    color: #6e8ca7;
-    border-top: 1px solid #12334e;
-    margin-top: 35px;
-}
-
-@media(max-width:600px) {
-    header {
-        padding: 0 12px;
-    }
-
-    .brand {
-        font-size: 19px;
-    }
-
-    .sidebar {
-        width: 85%;
-        max-width: 300px;
-    }
-
-    .hero {
-        min-height: 270px;
-    }
+textarea{min-height:100px}
+.info{color:#c2d6e8;line-height:2}
+footer{text-align:center;padding:25px;color:#7893aa;border-top:1px solid #17334b}
+@media(max-width:600px){
+.brand{font-size:18px}
+.sidebar{width:85%;max-width:300px}
+.hero{min-height:260px}
 }
 </style>
 </head>
 
 <body>
 
-<!-- INTRO -->
+<!-- LIGHTNING INTRO -->
 <div id="intro">
-    <div class="cloud"></div>
-    <canvas id="lightning"></canvas>
-    <div id="flash"></div>
-    <div id="ground"></div>
-
-    <div id="logo">STORM MTA</div>
-
-    <button id="start">ENTER THE STORM ⚡</button>
+<div class="clouds"></div>
+<canvas id="lightning"></canvas>
+<div id="flash"></div>
+<div id="ground"></div>
+<div id="logo">STORM MTA</div>
+<button id="start">ENTER THE STORM ⚡</button>
 </div>
 
-<!-- WEBSITE -->
+<!-- MAIN WEBSITE -->
 <div id="mainSite">
 
 <header>
-    <button class="menu-btn" id="menuBtn">☰</button>
-    <div class="brand">STORM MTA 2.0</div>
+<button class="menuBtn" id="menuBtn">☰</button>
+<div class="brand">STORM MTA 2.0</div>
 </header>
 
 <nav class="sidebar" id="sidebar">
-    <a href="#" data-page="home">🏠 صفحه اصلی</a>
-    <a href="#" data-page="shop">🪙 فروشگاه استورم کوین</a>
-    <a href="#" data-page="account">👤 پنل شخصی</a>
-    <a href="#" data-page="forum">💬 فروم</a>
-    <a href="#" data-page="factions">🚔 فکشن‌ها</a>
-    <a href="#" data-page="join">📝 درخواست عضویت</a>
-    <a href="#" data-page="rules">📜 قوانین سرور</a>
-    <a href="#" data-page="factionRules">📋 قوانین فکشن‌ها</a>
-    <a href="#" data-page="management">🛡 مدیریت انجمن</a>
-    <a href="#" data-page="reports">📊 گزارش کار</a>
-    <a href="#" data-page="news">📰 اخبار</a>
-    <a href="#" data-page="team">⭐ تیم مدیریت</a>
-    <a href="#" data-page="support">🎧 پشتیبانی</a>
+<a href="#" data-page="home">🏠 صفحه اصلی</a>
+<a href="#" data-page="shop">🪙 فروشگاه Storm Coin</a>
+<a href="#" data-page="account">👤 پنل شخصی</a>
+<a href="#" data-page="forum">💬 فروم</a>
+<a href="#" data-page="factions">🚔 فکشن‌ها</a>
+<a href="#" data-page="join">📝 درخواست عضویت</a>
+<a href="#" data-page="rules">📜 قوانین سرور</a>
+<a href="#" data-page="factionRules">📋 قوانین فکشن‌ها</a>
+<a href="#" data-page="management">🛡 مدیریت انجمن</a>
+<a href="#" data-page="reports">📊 گزارش کار</a>
+<a href="#" data-page="news">📰 اخبار</a>
+<a href="#" data-page="team">⭐ تیم مدیریت</a>
+<a href="#" data-page="support">🎧 پشتیبانی</a>
 </nav>
 
 <main class="content">
 
-<!-- HOME -->
 <section class="page active" id="home">
-    <div class="hero">
-        <h1>STORM MTA</h1>
-        <p>THE STORM IS COMING</p>
-        <p>به دنیای طوفانی استورم خوش آمدید.</p>
-        <button class="primary-btn" onclick="showPage('factions')">
-            مشاهده فکشن‌ها
-        </button>
-    </div>
-
-    <h2 class="section-title">به STORM MTA خوش آمدید</h2>
-
-    <div class="grid">
-        <div class="card">
-            <h3>فکشن‌های متنوع</h3>
-            <p>عضویت در گروه‌ها و فکشن‌های مختلف سرور.</p>
-        </div>
-        <div class="card">
-            <h3>فروشگاه اختصاصی</h3>
-            <p>دریافت اطلاعات بسته‌های Storm Coin.</p>
-        </div>
-        <div class="card">
-            <h3>جامعه استورم</h3>
-            <p>ارتباط با بازیکنان و تیم مدیریت.</p>
-        </div>
-    </div>
+<div class="hero">
+<h1>STORM MTA</h1>
+<p>THE STORM IS COMING</p>
+<p>به دنیای طوفانی استورم خوش آمدید.</p>
+<button class="btn" onclick="showPage('factions')">مشاهده فکشن‌ها</button>
+</div>
+<h2 class="title">به STORM MTA خوش آمدید</h2>
+<div class="grid">
+<div class="card"><h3>فکشن‌های متنوع</h3><p>عضویت در گروه‌ها و فکشن‌های سرور.</p></div>
+<div class="card"><h3>فروشگاه اختصاصی</h3><p>بسته‌های اختصاصی Storm Coin.</p></div>
+<div class="card"><h3>جامعه استورم</h3><p>ارتباط با بازیکنان و مدیریت.</p></div>
+</div>
 </section>
 
-<!-- SHOP -->
 <section class="page" id="shop">
-    <h2 class="section-title">فروشگاه Storm Coin</h2>
-    <p class="info">قیمت هر ۱۰۰۰ کوین: ۱۵,۰۰۰ تومان</p>
-    <div class="grid" id="shopGrid"></div>
-    <p class="info">برای خرید و هماهنگی، با پشتیبانی روبیکا تماس بگیرید.</p>
+<h2 class="title">فروشگاه Storm Coin</h2>
+<p class="info">قیمت هر ۱۰۰۰ کوین: ۱۵,۰۰۰ تومان</p>
+<div class="grid" id="shopGrid"></div>
+<p class="info">برای خرید با پشتیبانی روبیکا هماهنگ کنید.</p>
 </section>
 
-<!-- ACCOUNT -->
 <section class="page" id="account">
-    <h2 class="section-title">پنل شخصی</h2>
-    <div class="card">
-        <p>این قسمت در حال حاضر نمایشی است.</p>
-        <p>ورود واقعی و اطلاعات حساب نیازمند اتصال به سیستم امن سرور است.</p>
-        <input placeholder="نام کاربری بازی">
-        <button class="primary-btn" onclick="alert('ورود واقعی هنوز فعال نشده است.')">
-            ورود آزمایشی
-        </button>
-    </div>
+<h2 class="title">پنل شخصی</h2>
+<div class="card">
+<p>پنل شخصی نمایشی است. ورود واقعی نیازمند بک‌اند امن است.</p>
+<input placeholder="نام کاربری بازی">
+<button class="btn" onclick="alert('ورود واقعی هنوز فعال نشده است.')">ورود آزمایشی</button>
+</div>
 </section>
 
-<!-- FORUM -->
 <section class="page" id="forum">
-    <h2 class="section-title">فروم STORM</h2>
-    <div class="card">
-        <h3>انجمن بازیکنان</h3>
-        <p>فضایی برای گفتگو، پیشنهادها و موضوعات سرور.</p>
-        <textarea id="forumText" placeholder="متن موضوع خود را بنویسید..."></textarea>
-        <button class="primary-btn" onclick="addPost()">ثبت موضوع آزمایشی</button>
-    </div>
-    <div id="posts"></div>
+<h2 class="title">فروم STORM</h2>
+<div class="card">
+<h3>انجمن بازیکنان</h3>
+<textarea id="forumText" placeholder="موضوع خود را بنویسید..."></textarea>
+<button class="btn" onclick="addPost()">ثبت موضوع آزمایشی</button>
+</div>
+<div id="posts"></div>
 </section>
 
-<!-- FACTIONS -->
 <section class="page" id="factions">
-    <h2 class="section-title">فکشن‌های STORM</h2>
-    <div class="grid">
-        <div class="card"><h3>Taxi</h3><p>خدمات حمل‌ونقل شهری</p></div>
-        <div class="card"><h3>Mechanic</h3><p>خدمات تعمیر و خودرو</p></div>
-        <div class="card"><h3>Police</h3><p>نیروی پلیس سرور</p></div>
-        <div class="card"><h3>Medic</h3><p>خدمات پزشکی و امدادی</p></div>
-        <div class="card"><h3>Sheriff</h3><p>نیروی کلانتری</p></div>
-        <div class="card"><h3>Storm International</h3><p>بخش بین‌المللی استورم</p></div>
-    </div>
+<h2 class="title">فکشن‌های STORM</h2>
+<div class="grid">
+<div class="card"><h3>Taxi</h3><p>خدمات حمل‌ونقل شهری</p></div>
+<div class="card"><h3>Mechanic</h3><p>خدمات تعمیر خودرو</p></div>
+<div class="card"><h3>Police</h3><p>نیروی پلیس سرور</p></div>
+<div class="card"><h3>Medic</h3><p>خدمات پزشکی و امدادی</p></div>
+<div class="card"><h3>Sheriff</h3><p>نیروی کلانتری</p></div>
+<div class="card"><h3>Storm International</h3><p>بخش بین‌المللی استورم</p></div>
+</div>
 </section>
 
-<!-- JOIN -->
 <section class="page" id="join">
-    <h2 class="section-title">درخواست عضویت فکشن</h2>
-    <div class="card">
-        <input id="joinName" placeholder="نام کاربری بازی">
-        <select id="joinFaction">
-            <option value="">انتخاب فکشن</option>
-            <option>Taxi</option>
-            <option>Mechanic</option>
-            <option>Police</option>
-            <option>Medic</option>
-            <option>Sheriff</option>
-            <option>Storm International</option>
-        </select>
-        <textarea id="joinReason" placeholder="توضیحات درخواست"></textarea>
-        <button class="primary-btn" onclick="submitJoin()">ثبت درخواست آزمایشی</button>
-    </div>
+<h2 class="title">درخواست عضویت فکشن</h2>
+<div class="card">
+<input id="joinName" placeholder="نام کاربری بازی">
+<select id="joinFaction">
+<option value="">انتخاب فکشن</option>
+<option>Taxi</option><option>Mechanic</option><option>Police</option>
+<option>Medic</option><option>Sheriff</option><option>Storm International</option>
+</select>
+<textarea id="joinReason" placeholder="توضیحات درخواست"></textarea>
+<button class="btn" onclick="submitJoin()">ثبت درخواست آزمایشی</button>
+</div>
 </section>
 
-<!-- RULES -->
 <section class="page" id="rules">
-    <h2 class="section-title">قوانین سرور</h2>
-    <div class="card info">
-        <p>۱. احترام به تمام بازیکنان الزامی است.</p>
-        <p>۲. توهین و ایجاد مزاحمت ممنوع است.</p>
-        <p>۳. استفاده از چیت و ابزار غیرمجاز ممنوع است.</p>
-        <p>۴. دستورات و قوانین سرور باید رعایت شوند.</p>
-        <p>۵. تصمیمات مدیریت باید از مسیرهای رسمی پیگیری شوند.</p>
-        <p>۶. رعایت قوانین عمومی رول‌پلی الزامی است.</p>
-    </div>
+<h2 class="title">قوانین سرور</h2>
+<div class="card info">
+<p>۱. احترام به تمام بازیکنان الزامی است.</p>
+<p>۲. توهین و ایجاد مزاحمت ممنوع است.</p>
+<p>۳. استفاده از چیت و ابزار غیرمجاز ممنوع است.</p>
+<p>۴. قوانین و دستورات سرور باید رعایت شوند.</p>
+<p>۵. مسائل مدیریتی از مسیرهای رسمی پیگیری شوند.</p>
+<p>۶. رعایت قوانین عمومی رول‌پلی الزامی است.</p>
+</div>
 </section>
 
-<!-- FACTION RULES -->
 <section class="page" id="factionRules">
-    <h2 class="section-title">قوانین فکشن‌ها</h2>
-    <div class="card info">
-        <p>۱. اعضا باید به مسئولان فکشن احترام بگذارند.</p>
-        <p>۲. فعالیت‌ها باید مطابق وظایف فکشن باشد.</p>
-        <p>۳. استفاده صحیح از وسایل و خودروهای سازمانی الزامی است.</p>
-        <p>۴. غیبت باید از مسیر تعیین‌شده اطلاع داده شود.</p>
-        <p>۵. رعایت قوانین عمومی سرور برای تمام اعضا الزامی است.</p>
-    </div>
+<h2 class="title">قوانین فکشن‌ها</h2>
+<div class="card info">
+<p>۱. احترام به مسئولان فکشن الزامی است.</p>
+<p>۲. فعالیت‌ها باید مطابق وظایف فکشن باشد.</p>
+<p>۳. استفاده صحیح از وسایل سازمانی الزامی است.</p>
+<p>۴. غیبت باید اطلاع داده شود.</p>
+<p>۵. قوانین عمومی سرور برای همه اعضا لازم‌الاجراست.</p>
+</div>
 </section>
 
-<!-- MANAGEMENT -->
 <section class="page" id="management">
-    <h2 class="section-title">مدیریت انجمن</h2>
-    <div class="grid">
-        <div class="card"><h3>Management Team</h3><p>مدیریت کل مجموعه</p></div>
-        <div class="card"><h3>Faction Team</h3><p>مدیریت فکشن‌ها</p></div>
-        <div class="card"><h3>Staff Team</h3><p>مدیریت کارکنان</p></div>
-        <div class="card"><h3>Content Team</h3><p>مدیریت محتوا</p></div>
-    </div>
+<h2 class="title">مدیریت انجمن</h2>
+<div class="grid">
+<div class="card"><h3>Management Team</h3><p>مدیریت مجموعه</p></div>
+<div class="card"><h3>Faction Team</h3><p>مدیریت فکشن‌ها</p></div>
+<div class="card"><h3>Staff Team</h3><p>مدیریت کارکنان</p></div>
+<div class="card"><h3>Content Team</h3><p>مدیریت محتوا</p></div>
+</div>
 </section>
 
-<!-- REPORTS -->
 <section class="page" id="reports">
-    <h2 class="section-title">گزارش کار</h2>
-    <div class="card">
-        <input placeholder="نام کاربری">
-        <select>
-            <option>انتخاب بخش</option>
-            <option>Taxi</option>
-            <option>Mechanic</option>
-            <option>Police</option>
-            <option>Medic</option>
-            <option>Sheriff</option>
-        </select>
-        <textarea placeholder="گزارش فعالیت"></textarea>
-        <button class="primary-btn" onclick="alert('گزارش آزمایشی ثبت شد.')">
-            ثبت گزارش آزمایشی
-        </button>
-    </div>
+<h2 class="title">گزارش کار</h2>
+<div class="card">
+<input placeholder="نام کاربری">
+<select>
+<option>انتخاب بخش</option>
+<option>Taxi</option><option>Mechanic</option>
+<option>Police</option><option>Medic</option><option>Sheriff</option>
+</select>
+<textarea placeholder="گزارش فعالیت"></textarea>
+<button class="btn" onclick="alert('این فرم فعلاً نمایشی است.')">ثبت گزارش آزمایشی</button>
+</div>
 </section>
 
-<!-- NEWS -->
 <section class="page" id="news">
-    <h2 class="section-title">اخبار STORM</h2>
-    <div class="card">
-        <h3>به STORM MTA 2.0 خوش آمدید</h3>
-        <p>وب‌سایت جدید استورم با طراحی آبی و مشکی.</p>
-    </div>
-    <div class="card">
-        <h3>اطلاعیه</h3>
-        <p>اخبار و اطلاعیه‌های جدید در این بخش منتشر خواهند شد.</p>
-    </div>
+<h2 class="title">اخبار STORM</h2>
+<div class="card"><h3>STORM MTA 2.0</h3><p>به وب‌سایت جدید استورم خوش آمدید.</p></div>
+<div class="card"><h3>اطلاعیه</h3><p>اخبار جدید سرور در این قسمت منتشر می‌شود.</p></div>
 </section>
 
-<!-- TEAM -->
 <section class="page" id="team">
-    <h2 class="section-title">تیم مدیریت STORM</h2>
-    <div class="grid">
-        <div class="card"><h3>Management Team</h3><p>مدیریت مجموعه</p></div>
-        <div class="card"><h3>Faction Team</h3><p>مدیریت فکشن</p></div>
-        <div class="card"><h3>Staff Team</h3><p>تیم کارکنان</p></div>
-        <div class="card"><h3>Content Team</h3><p>تیم محتوا</p></div>
-    </div>
+<h2 class="title">تیم مدیریت STORM</h2>
+<div class="grid">
+<div class="card"><h3>Management Team</h3><p>مدیریت مجموعه</p></div>
+<div class="card"><h3>Faction Team</h3><p>مدیریت فکشن</p></div>
+<div class="card"><h3>Staff Team</h3><p>تیم کارکنان</p></div>
+<div class="card"><h3>Content Team</h3><p>تیم محتوا</p></div>
+</div>
 </section>
 
-<!-- SUPPORT -->
 <section class="page" id="support">
-    <h2 class="section-title">پشتیبانی</h2>
-    <div class="card">
-        <h3>پشتیبانی روبیکا</h3>
-        <p class="info">@abolfazlarefi303</p>
-        <a href="https://rubika.ir/abolfazlarefi303"
-           target="_blank"
-           rel="noopener"
-           class="primary-btn"
-           style="display:inline-block;text-decoration:none">
-           ارتباط با پشتیبانی
-        </a>
-    </div>
+<h2 class="title">پشتیبانی</h2>
+<div class="card">
+<h3>پشتیبانی روبیکا</h3>
+<p class="info">@abolfazlarefi303</p>
+<a class="btn" style="display:inline-block;text-decoration:none"
+href="https://rubika.ir/abolfazlarefi303" target="_blank" rel="noopener">ارتباط با پشتیبانی</a>
+</div>
 </section>
 
 </main>
 
-<footer>
-    © 2026 STORM MTA — All Rights Reserved
-</footer>
-
+<footer>© 2026 STORM MTA — All Rights Reserved</footer>
 </div>
 
 <script>
-/* INTRO LIGHTNING */
-const canvas = document.getElementById("lightning");
-const ctx = canvas.getContext("2d");
-const flash = document.getElementById("flash");
-const logo = document.getElementById("logo");
-const intro = document.getElementById("intro");
-const start = document.getElementById("start");
+/* LIGHTNING */
+const canvas=document.getElementById("lightning");
+const ctx=canvas.getContext("2d");
+const flash=document.getElementById("flash");
+const intro=document.getElementById("intro");
+const logo=document.getElementById("logo");
+const start=document.getElementById("start");
+let started=false;
 
-let started = false;
+function resize(){
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+}
+resize();
+addEventListener("resize",resize);
 
-function resizeCanvas() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
+function bolt(x,y,endY,width){
+let points=[{x,y}];
+while(y<endY){
+y+=15+Math.random()*22;
+x+=(Math.random()-.5)*55;
+points.push({x,y});
+}
+ctx.beginPath();
+ctx.moveTo(points[0].x,points[0].y);
+points.slice(1).forEach(p=>ctx.lineTo(p.x,p.y));
+ctx.strokeStyle="#e4f8ff";
+ctx.lineWidth=width;
+ctx.lineCap="round";
+ctx.lineJoin="round";
+ctx.shadowColor="#008cff";
+ctx.shadowBlur=35;
+ctx.stroke();
+
+for(let i=2;i<points.length-2;i+=2){
+if(Math.random()>.3){
+let p=points[i];
+ctx.beginPath();
+ctx.moveTo(p.x,p.y);
+ctx.lineTo(p.x+(Math.random()-.5)*120,p.y+45+Math.random()*70);
+ctx.strokeStyle="#45baff";
+ctx.lineWidth=2;
+ctx.shadowBlur=20;
+ctx.stroke();
+}
+}
 }
 
-resizeCanvas();
-window.addEventListener("resize", resizeCanvas);
+function strike(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+let x=canvas.width/2;
+let y=canvas.height*.85;
+bolt(x+(Math.random()-.5)*120,0,y,6);
 
-function makeBolt(x, y, endY, width, color) {
-    const points = [{x, y}];
+flash.style.opacity=".85";
+setTimeout(()=>flash.style.opacity="0",90);
+setTimeout(()=>flash.style.opacity=".45",160);
+setTimeout(()=>flash.style.opacity="0",250);
 
-    while (y < endY) {
-        y += 16 + Math.random() * 23;
-        x += (Math.random() - .5) * 55;
-        points.push({x, y});
-    }
+setTimeout(()=>{
+ctx.beginPath();
+ctx.ellipse(x,y,160,25,0,0,Math.PI*2);
+ctx.fillStyle="rgba(0,145,255,.7)";
+ctx.shadowColor="#008cff";
+ctx.shadowBlur=50;
+ctx.fill();
+},300);
 
-    ctx.beginPath();
-    ctx.moveTo(points[0].x, points[0].y);
-
-    points.slice(1).forEach(p => ctx.lineTo(p.x, p.y));
-
-    ctx.strokeStyle = color;
-    ctx.lineWidth = width;
-    ctx.lineCap = "round";
-    ctx.lineJoin = "round";
-    ctx.shadowColor = "#008cff";
-    ctx.shadowBlur = 35;
-    ctx.stroke();
-
-    // شاخه‌های صاعقه
-    for (let i = 2; i < points.length - 2; i += 2) {
-        if (Math.random() > .35) {
-            const p = points[i];
-            const branchX = p.x + (Math.random() - .5) * 130;
-            const branchY = p.y + 45 + Math.random() * 65;
-
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(branchX, branchY);
-            ctx.strokeStyle = "#56bdff";
-            ctx.lineWidth = Math.max(1, width * .35);
-            ctx.shadowBlur = 22;
-            ctx.stroke();
-        }
-    }
+setTimeout(()=>{
+flash.style.opacity="0";
+ctx.clearRect(0,0,canvas.width,canvas.height);
+logo.classList.add("show");
+},600);
 }
 
-function strike() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+/* ONE SECOND INTRO */
+start.addEventListener("click",()=>{
+if(started)return;
+started=true;
+start.style.display="none";
+strike();
 
-    const targetX = canvas.width / 2;
-    const targetY = canvas.height * .86;
-
-    makeBolt(
-        targetX + (Math.random() - .5) * 180,
-        -10,
-        targetY,
-        6,
-        "#d9f7ff"
-    );
-
-    flash.style.transition = "none";
-    flash.style.opacity = ".85";
-
-    setTimeout(() => {
-        flash.style.opacity = "0";
-    }, 100);
-
-    setTimeout(() => {
-        flash.style.opacity = ".45";
-    }, 180);
-
-    setTimeout(() => {
-        flash.style.opacity = "0";
-    }, 280);
-
-    // نور برخورد روی زمین
-    setTimeout(() => {
-        ctx.beginPath();
-        ctx.ellipse(
-            targetX,
-            targetY,
-            160,
-            25,
-            0,
-            0,
-            Math.PI * 2
-        );
-        ctx.fillStyle = "rgba(0,150,255,.6)";
-        ctx.shadowColor = "#008cff";
-        ctx.shadowBlur = 45;
-        ctx.fill();
-
-        flash.style.opacity = ".2";
-    }, 350);
-
-    setTimeout(() => {
-        flash.style.opacity = "0";
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        logo.classList.add("show");
-    }, 750);
-}
-
-start.addEventListener("click", () => {
-    if (started) return;
-    started = true;
-    start.style.display = "none";
-
-    strike();
-
-    setTimeout(() => {
-        intro.classList.add("finished");
-
-        setTimeout(() => {
-            intro.style.display = "none";
-            document.getElementById("mainSite").classList.add("visible");
-            document.body.style.overflow = "auto";
-        }, 1250);
-
-    }, 3500);
+setTimeout(()=>{
+intro.classList.add("hide");
+setTimeout(()=>{
+intro.style.display="none";
+document.getElementById("mainSite").classList.add("visible");
+document.body.style.overflow="auto";
+},800);
+},1000);
 });
 
 /* SIDEBAR */
-const sidebar = document.getElementById("sidebar");
-
-document.getElementById("menuBtn").addEventListener("click", () => {
-    sidebar.classList.toggle("open");
+const sidebar=document.getElementById("sidebar");
+document.getElementById("menuBtn").addEventListener("click",()=>{
+sidebar.classList.toggle("open");
 });
 
-function showPage(pageId) {
-    document.querySelectorAll(".page").forEach(page => {
-        page.classList.remove("active");
-    });
-
-    const selected = document.getElementById(pageId);
-    if (selected) selected.classList.add("active");
-
-    sidebar.classList.remove("open");
-    window.scrollTo({top: 0, behavior: "smooth"});
+function showPage(id){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+sidebar.classList.remove("open");
+window.scrollTo({top:0,behavior:"smooth"});
 }
 
-document.querySelectorAll(".sidebar a").forEach(link => {
-    link.addEventListener("click", event => {
-        event.preventDefault();
-        showPage(link.dataset.page);
-    });
+document.querySelectorAll(".sidebar a").forEach(a=>{
+a.addEventListener("click",e=>{
+e.preventDefault();
+showPage(a.dataset.page);
+});
 });
 
-/* SHOP */
-const packages = [
-    {coins: 500, price: 7500},
-    {coins: 1000, price: 15000},
-    {coins: 2000, price: 30000},
-    {coins: 5000, price: 75000},
-    {coins: 10000, price: 150000},
-    {coins: 20000, price: 300000},
-    {coins: 40000, price: 600000},
-    {coins: 50000, price: 750000},
-    {coins: 100000, price: 1500000},
-    {coins: 120000, price: 1800000},
-    {coins: 200000, price: 3000000}
+/* COIN SHOP */
+const packages=[
+[500,7500],[1000,15000],[2000,30000],[5000,75000],
+[10000,150000],[20000,300000],[40000,600000],
+[50000,750000],[100000,1500000],[120000,1800000],
+[200000,3000000]
 ];
 
-const shopGrid = document.getElementById("shopGrid");
-
-packages.forEach(pack => {
-    const card = document.createElement("div");
-    card.className = "card";
-
-    const title = document.createElement("h3");
-    title.textContent = pack.coins.toLocaleString("en-US") + " Storm Coin";
-
-    const price = document.createElement("div");
-    price.className = "price";
-    price.textContent = pack.price.toLocaleString("en-US") + " تومان";
-
-    const button = document.createElement("button");
-    button.className = "primary-btn";
-    button.textContent = "درخواست خرید";
-    button.addEventListener("click", () => {
-        window.open(
-            "https://rubika.ir/abolfazlarefi303",
-            "_blank",
-            "noopener"
-        );
-    });
-
-    card.append(title, price, button);
-    shopGrid.appendChild(card);
+const shop=document.getElementById("shopGrid");
+packages.forEach(([coins,price])=>{
+const card=document.createElement("div");
+card.className="card";
+const h=document.createElement("h3");
+h.textContent=coins.toLocaleString("en-US")+" Storm Coin";
+const p=document.createElement("div");
+p.className="price";
+p.textContent=price.toLocaleString("en-US")+" تومان";
+const b=document.createElement("button");
+b.className="btn";
+b.textContent="درخواست خرید";
+b.onclick=()=>window.open("https://rubika.ir/abolfazlarefi303","_blank","noopener");
+card.append(h,p,b);
+shop.appendChild(card);
 });
 
 /* DEMO FORUM */
-function addPost() {
-    const input = document.getElementById("forumText");
-    const value = input.value.trim();
+function addPost(){
+const input=document.getElementById("forumText");
+const value=input.value.trim();
+if(!value){alert("متن موضوع را وارد کنید.");return;}
+const card=document.createElement("div");
+card.className="card";
+const h=document.createElement("h3");
+h.textContent="موضوع جدید";
+const p=document.createElement("p");
+p.textContent=value;
+card.append(h,p);
+document.getElementById("posts").prepend(card);
+input.value="";
+}
 
-    if (!value) {
-        alert("لطفاً متن موضوع را وارد کنید.");
-        return;
-    }
+/* DEMO JOIN */
+function submitJoin(){
+const name=document.getElementById("joinName").value.trim();
+const faction=document.getElementById("joinFaction").value;
+const reason=document.getElementById("joinReason").value.trim();
+if(!name||!faction||!reason){
+alert("لطفاً تمام قسمت‌ها را تکمیل کنید.");
+return;
+}
+alert("درخواست آزمایشی ثبت شد. ارسال واقعی نیازمند بک‌اند است.");
+}
+</script>
 
-    const post = document.createElement("div");
-    post.className = "card";
-
-    const title = document.createElement("h3");
-    title.textContent = "موضوع جدید";
-
-    const content = document.createElement("p");
-    content.textContent = value;
-
-    post.append(title, content);
-    
+</body>
+</html>
