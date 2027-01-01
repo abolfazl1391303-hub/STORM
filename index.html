@@ -2,84 +2,822 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>STORM MTA | Welcome</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050b19">
+<meta name="description" content="وب‌سایت رسمی STORM MTA Roleplay">
+<title>STORM MTA | Official Website</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
 
-        body {
-            background: #000;
-            overflow: hidden;
-            font-family: Arial, sans-serif;
-        }
+:root {
+    --blue: #087bff;
+    --light: #53aaff;
+    --dark: #050b19;
+    --card: #0c1830;
+    --text: #edf5ff;
+    --muted: #9aabc5;
+}
 
-        #intro {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            background: #000;
-        }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
 
-        video {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
+body {
+    font-family: 'Vazirmatn', sans-serif;
+    background: var(--dark);
+    color: var(--text);
+    overflow-x: hidden;
+}
 
-        .loading {
-            position: absolute;
-            bottom: 35px;
-            left: 50%;
-            transform: translateX(-50%);
-            color: #168cff;
-            font-size: 14px;
-            letter-spacing: 3px;
-            text-shadow: 0 0 12px #007bff;
-        }
-    </style>
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* INTRO VIDEO */
+
+#intro {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#intro video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#skip {
+    position: absolute;
+    bottom: 25px;
+    left: 25px;
+    padding: 10px 20px;
+    background: rgba(0, 80, 200, .65);
+    color: white;
+    border: 1px solid #4ba6ff;
+    border-radius: 10px;
+}
+
+/* HEADER */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(4, 12, 28, .95);
+    border-bottom: 1px solid rgba(30, 130, 255, .3);
+    backdrop-filter: blur(12px);
+}
+
+.nav {
+    max-width: 1200px;
+    margin: auto;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 900;
+    color: var(--light);
+    text-shadow: 0 0 18px #087bff;
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    font-size: 13px;
+}
+
+.nav-links a {
+    color: #c6d7f0;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--light);
+}
+
+.menu-btn {
+    display: none;
+    background: transparent;
+    color: white;
+    border: 0;
+    font-size: 25px;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 20px;
+    background:
+    radial-gradient(ellipse at center, rgba(0,90,255,.28), transparent 60%),
+    linear-gradient(140deg, #07152e, #02050d 75%);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    border: 1px solid rgba(0,120,255,.25);
+    border-radius: 50%;
+    box-shadow: 0 0 100px rgba(0,100,255,.2);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 9vw, 85px);
+    color: white;
+    font-weight: 900;
+    text-shadow: 0 0 35px #087bff;
+}
+
+.hero h2 {
+    color: var(--light);
+    font-size: 20px;
+    letter-spacing: 4px;
+    margin: 10px 0 20px;
+}
+
+.hero p {
+    color: #c4d4ed;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 25px;
+    background: linear-gradient(100deg, #0055d9, #168cff);
+    border-radius: 10px;
+    color: white;
+    font-weight: 700;
+    box-shadow: 0 0 22px rgba(0,120,255,.3);
+    transition: .3s;
+    border: 0;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 30px #087bff;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid var(--blue);
+    margin-right: 8px;
+}
+
+/* GENERAL */
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 70px 20px;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 12px;
+    color: var(--light);
+}
+
+.section-desc {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 35px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.card {
+    background: linear-gradient(145deg, #101f3b, #081226);
+    border: 1px solid rgba(40,130,255,.22);
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: var(--blue);
+    box-shadow: 0 10px 35px rgba(0,100,255,.15);
+}
+
+.card .icon {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.card h3 {
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 2;
+}
+
+/* STATS */
+
+.stats {
+    background: #08162c;
+    border-top: 1px solid #122c50;
+    border-bottom: 1px solid #122c50;
+}
+
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1000px;
+    margin: auto;
+    padding: 35px 20px;
+    text-align: center;
+}
+
+.stat strong {
+    display: block;
+    color: var(--light);
+    font-size: 23px;
+}
+
+.stat span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* COIN STORE */
+
+.coin-section {
+    background:
+    radial-gradient(ellipse at top, rgba(0,90,255,.13), transparent 70%);
+}
+
+.coin-card {
+    background: linear-gradient(150deg, #10254a, #071225);
+    border: 1px solid #1459ae;
+    border-radius: 15px;
+    padding: 25px 15px;
+    text-align: center;
+    transition: .3s;
+}
+
+.coin-card:hover {
+    transform: scale(1.035);
+    border-color: #50a9ff;
+}
+
+.coin {
+    font-size: 30px;
+    color: #52aaff;
+}
+
+.coin-card h3 {
+    font-size: 22px;
+    margin: 12px 0;
+}
+
+.price {
+    color: #63b3ff;
+    font-size: 19px;
+    font-weight: 900;
+    margin: 10px 0 18px;
+}
+
+.buy-note {
+    color: #a8bad4;
+    text-align: center;
+    font-size: 13px;
+    line-height: 2;
+    margin-top: 30px;
+    padding: 18px;
+    background: #0b1c36;
+    border-radius: 12px;
+    border: 1px solid #17477c;
+}
+
+/* NEWS */
+
+.news-card {
+    text-align: right;
+}
+
+.news-card small {
+    color: var(--light);
+    display: block;
+    margin-bottom: 10px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #02050c;
+    border-top: 1px solid #123c70;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+footer .logo {
+    margin-bottom: 15px;
+}
+
+footer p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 2;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+    font-size: 13px;
+    color: #a9c9f5;
+}
+
+/* MOBILE */
+
+@media(max-width: 750px) {
+    .nav {
+        flex-wrap: wrap;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        padding: 15px 0;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero {
+        min-height: 500px;
+    }
+}
+
+@media(max-width: 450px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <div id="intro">
+<!-- INTRO VIDEO -->
 
-        <video id="stormVideo"
-            autoplay
-            muted
-            playsinline
-            preload="auto">
+<div id="intro">
+    <video id="stormVideo" autoplay muted playsinline preload="auto">
+        <source src="assets/storm-intro.mp4" type="video/mp4">
+    </video>
+    <button id="skip" onclick="enterSite()">ورود به سایت</button>
+</div>
 
-            <source src="assets/storm-intro.mp4"
-                    type="video/mp4">
+<!-- HEADER -->
 
-        </video>
+<header>
+<nav class="nav">
 
-        <div class="loading">
-            STORM MTA ROLEPLAY
+    <a class="logo" href="#home">⚡ STORM MTA</a>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    <div class="nav-links" id="navLinks">
+        <a href="#home">خانه</a>
+        <a href="#about">معرفی سرور</a>
+        <a href="#factions">فکشن‌ها</a>
+        <a href="#systems">سیستم‌ها</a>
+        <a href="#staff">مدیریت</a>
+        <a href="#coins">فروشگاه</a>
+        <a href="#news">اخبار</a>
+        <a href="#rules">قوانین</a>
+    </div>
+
+</nav>
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+<div class="hero-content">
+
+    <h1>STORM</h1>
+    <h2>MTA ROLEPLAY</h2>
+
+    <p>
+        به دنیای STORM خوش آمدید؛
+        داستان خودت را بساز و تجربه‌ای متفاوت داشته باش.
+    </p>
+
+    <a href="#about" class="btn">شروع ماجراجویی</a>
+    <a href="#coins" class="btn btn-outline">فروشگاه کوین</a>
+
+</div>
+</section>
+
+<!-- STATS -->
+
+<section class="stats">
+<div class="stat-grid">
+
+    <div class="stat">
+        <strong>STORM</strong>
+        <span>نام سرور</span>
+    </div>
+
+    <div class="stat">
+        <strong>ROLEPLAY</strong>
+        <span>سبک بازی</span>
+    </div>
+
+    <div class="stat">
+        <strong>COMING SOON</strong>
+        <span>وضعیت راه‌اندازی</span>
+    </div>
+
+</div>
+</section>
+
+<!-- ABOUT -->
+
+<section class="container" id="about">
+
+    <h2 class="section-title">معرفی STORM MTA</h2>
+    <p class="section-desc">
+        دنیایی برای ساخت داستان‌های متفاوت در سن آندریاس
+    </p>
+
+    <div class="card">
+        <div class="icon">⚡</div>
+        <h3>STORM MTA ROLEPLAY</h3>
+        <p>
+            در STORM می‌توانی مسیر خودت را انتخاب کنی،
+            وارد فکشن‌های مختلف شوی و در دنیای رول‌پلی
+            تجربه‌های جدیدی بسازی.
+        </p>
+    </div>
+
+</section>
+
+<!-- FACTIONS -->
+
+<section class="container" id="factions">
+
+    <h2 class="section-title">فکشن‌های STORM</h2>
+    <p class="section-desc">معرفی سازمان‌ها و مجموعه‌های سرور</p>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="icon">🚓</div>
+            <h3>Police Department</h3>
+            <p>سازمان پلیس</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">⭐</div>
+            <h3>Sheriff</h3>
+            <p>اداره کلانتری</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🚑</div>
+            <h3>Medic</h3>
+            <p>خدمات پزشکی</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🚕</div>
+            <h3>Taxi</h3>
+            <p>حمل‌ونقل شهری</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🔧</div>
+            <h3>Mechanic</h3>
+            <p>خدمات تعمیر خودرو</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">⚖️</div>
+            <h3>Justice</h3>
+            <p>دادگستری</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🕵️</div>
+            <h3>F.B.I</h3>
+            <p>سازمان تحقیقات</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🌐</div>
+            <h3>Storm International</h3>
+            <p>مجموعه رسانه‌ای STORM</p>
         </div>
 
     </div>
+</section>
 
-    <script>
-        const video = document.getElementById("stormVideo");
+<!-- SYSTEMS -->
 
-        // ورود خودکار پس از پایان ویدئو
-        video.addEventListener("ended", function() {
-            window.location.replace("home.html");
-        });
+<section class="container" id="systems">
 
-        // تلاش برای پخش خودکار
-        video.play().catch(function() {
-            console.log("Video playback could not start.");
-        });
-    </script>
+    <h2 class="section-title">سیستم‌های سرور</h2>
+    <p class="section-desc">امکانات و قابلیت‌های STORM</p>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="icon">🚘</div>
+            <h3>سیستم خودرو</h3>
+            <p>سیستم اختصاصی وسایل نقلیه</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">📱</div>
+            <h3>سیستم موبایل</h3>
+            <p>امکانات ارتباطی بازیکنان</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🎒</div>
+            <h3>اینونتوری</h3>
+            <p>مدیریت وسایل و تجهیزات</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🏢</div>
+            <h3>سیستم فکشن</h3>
+            <p>مدیریت سازمان‌ها</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🏠</div>
+            <h3>خانه و املاک</h3>
+            <p>سیستم املاک و محل سکونت</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">💳</div>
+            <h3>سیستم اقتصادی</h3>
+            <p>مدیریت اقتصاد بازی</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- STAFF -->
+
+<section class="container" id="staff">
+
+    <h2 class="section-title">تیم مدیریت</h2>
+    <p class="section-desc">ساختار مدیریتی STORM MTA</p>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="icon">👑</div>
+            <h3>Founder</h3>
+            <p>بنیان‌گذار سرور</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">⚡</div>
+            <h3>Server Manager</h3>
+            <p>مدیر سرور</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🛡️</div>
+            <h3>Server Supervisor</h3>
+            <p>ناظر سرور</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🎧</div>
+            <h3>Server Support</h3>
+            <p>پشتیبانی سرور</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- STORM COIN STORE -->
+
+<section class="container coin-section" id="coins">
+
+    <h2 class="section-title">فروشگاه Storm Coin</h2>
+
+    <p class="section-desc">
+        بسته موردنظر خود را انتخاب کنید
+    </p>
+
+    <div class="grid" id="coinGrid"></div>
+
+    <div class="buy-note">
+        نرخ مرجع: هر ۱۰۰۰ Storm Coin برابر با ۱۵٬۰۰۰ تومان است.
+        <br>
+        خرید آنلاین در حال حاضر فعال نیست.
+        <br>
+        برای هماهنگی خرید با پشتیبانی STORM تماس بگیرید.
+    </div>
+
+</section>
+
+<!-- NEWS -->
+
+<section class="container" id="news">
+
+    <h2 class="section-title">اخبار STORM</h2>
+    <p class="section-desc">آخرین اخبار و اطلاعیه‌ها</p>
+
+    <div class="grid">
+
+        <div class="card news-card">
+            <small>اطلاعیه</small>
+            <h3>راه‌اندازی وب‌سایت STORM</h3>
+            <p>وب‌سایت رسمی STORM MTA در حال توسعه است.</p>
+        </div>
+
+        <div class="card news-card">
+            <small>توسعه</small>
+            <h3>سیستم‌های اختصاصی</h3>
+            <p>سیستم‌های جدید سرور در حال آماده‌سازی هستند.</p>
+        </div>
+
+        <div class="card news-card">
+            <small>فکشن‌ها</small>
+            <h3>معرفی سازمان‌ها</h3>
+            <p>اطلاعات فکشن‌های STORM به‌زودی منتشر می‌شود.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- RULES -->
+
+<section class="container" id="rules">
+
+    <h2 class="section-title">قوانین سرور</h2>
+    <p class="section-desc">
+        رعایت قوانین برای تجربه بهتر تمام بازیکنان ضروری است.
+    </p>
+
+    <div class="card">
+        <div class="icon">📜</div>
+        <h3>قوانین رسمی STORM</h3>
+        <p>
+            قوانین کامل سرور در این بخش منتشر خواهد شد.
+            لطفاً قبل از شروع بازی، قوانین را مطالعه کنید.
+        </p>
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="logo">⚡ STORM MTA</div>
+
+    <div class="footer-links">
+        <a href="#home">خانه</a>
+        <a href="#factions">فکشن‌ها</a>
+        <a href="#staff">مدیریت</a>
+        <a href="#coins">فروشگاه</a>
+        <a href="#rules">قوانین</a>
+    </div>
+
+    <p>
+        STORM MTA ROLEPLAY
+        <br>
+        © All Rights Reserved
+    </p>
+
+</footer>
+
+<script>
+
+/* INTRO */
+
+const video = document.getElementById("stormVideo");
+const intro = document.getElementById("intro");
+
+function enterSite() {
+    intro.style.display = "none";
+}
+
+video.addEventListener("ended", enterSite);
+
+video.addEventListener("error", enterSite);
+
+video.play().catch(() => {
+    // در صورت جلوگیری مرورگر از پخش خودکار،
+    // دکمه ورود قابل استفاده خواهد بود.
+});
+
+/* MOBILE MENU */
+
+function toggleMenu() {
+    document.getElementById("navLinks")
+        .classList.toggle("show");
+}
+
+/* COIN STORE */
+
+const coins = [
+    {amount: 250, price: 3750},
+    {amount: 500, price: 7500},
+    {amount: 1000, price: 15000},
+    {amount: 2000, price: 30000},
+    {amount: 5000, price: 75000},
+    {amount: 10000, price: 150000},
+    {amount: 20000, price: 300000},
+    {amount: 30000, price: 450000},
+    {amount: 40000, price: 600000}
+];
+
+const grid = document.getElementById("coinGrid");
+
+coins.forEach(item => {
+
+    const card = document.createElement("div");
+    card.className = "coin-card";
+
+    card.innerHTML = `
+        <div class="coin">⚡</div>
+        <h3>${item.amount.toLocaleString("fa-IR")} Coin</h3>
+        <div class="price">
+            ${item.price.toLocaleString("fa-IR")} تومان
+        </div>
+        <p style="color:#a8bad4;font-size:12px">
+            خرید از طریق پشتیبانی
+        </p>
+    `;
+
+    grid.appendChild(card);
+});
+
+</script>
 
 </body>
 </html>
