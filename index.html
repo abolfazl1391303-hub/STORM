@@ -1,1 +1,49 @@
 
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STORM MTA</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #000;
+    overflow: hidden;
+}
+
+video {
+    width: 100%;
+    height: 100vh;
+    object-fit: cover;
+    display: block;
+}
+</style>
+</head>
+
+<body>
+
+<video id="intro" autoplay muted playsinline>
+    <source src="storm-intro.mp4" type="video/mp4">
+</video>
+
+<script>
+const intro = document.getElementById("intro");
+
+intro.addEventListener("ended", () => {
+    window.location.href = "home.html";
+});
+
+intro.play().catch(() => {
+    console.log("Video playback blocked");
+});
+</script>
+
+</body>
+</html>
