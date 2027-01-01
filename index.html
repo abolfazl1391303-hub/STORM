@@ -3,51 +3,227 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>STORM MTA</title>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#050b16;color:white;font-family:Tahoma,Arial}
-#intro{position:fixed;inset:0;background:#020611;z-index:1000;display:flex;align-items:center;justify-content:center}
-#intro video{width:100%;height:100%;object-fit:cover}
-#playBox{position:absolute;bottom:25px;display:flex;gap:10px}
-#playBox button{padding:12px 20px;border:0;border-radius:8px;background:#087cff;color:white;font-size:15px}
-#mainSite{display:none;min-height:100vh}
-header{height:75px;background:#081426;border-bottom:1px solid #087cff;display:flex;align-items:center;justify-content:space-between;padding:0 20px}
-.logo{font-size:25px;font-weight:bold;color:#168cff;letter-spacing:2px}
-.menuButton{font-size:28px;background:none;color:white;border:0}
-#menu{display:none;background:#0b192c;padding:15px}
-#menu button{width:100%;padding:14px;margin:4px 0;background:#102541;border:1px solid #163d68;color:white;text-align:right;border-radius:7px}
-.page{display:none;padding:25px 15px}
-#home{display:block;min-height:80vh;text-align:center;padding-top:130px;background:radial-gradient(circle,#102e52,#050b16 65%)}
-.heroLogo{color:#168cff;font-size:48px;font-weight:bold;letter-spacing:5px}
-.heroText{color:#a9c9e9;margin-top:15px}
-h2{color:#168cff;margin-bottom:20px}
-.card,details{background:#0b192c;border:1px solid #17416c;border-radius:10px;padding:15px;margin:10px 0}
-summary{cursor:pointer;color:#38a0ff;font-weight:bold}
-.detailsContent{padding-top:12px;line-height:2.2}
-.action{display:block;width:100%;margin-top:8px;padding:10px;background:#102b49;border:1px solid #087cff;color:white;border-radius:6px;text-align:right}
-.coin{color:#168cff;font-size:20px;font-weight:bold}
-.price{color:#c3d9ef;margin-top:8px}
-.notice{color:#a9c9e9;font-size:13px;line-height:2;margin-top:15px}
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #050b16;
+    color: white;
+    font-family: Tahoma, Arial, sans-serif;
+}
+
+/* INTRO */
+#intro {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: radial-gradient(circle, #102e52, #020611 75%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    animation: introFade 3s forwards;
+}
+
+.introText {
+    opacity: 0;
+    animation: textShow 2s forwards;
+}
+
+.introLogo {
+    font-size: 42px;
+    font-weight: bold;
+    color: #168cff;
+    letter-spacing: 4px;
+    text-shadow: 0 0 25px #087cff;
+}
+
+.introSubtitle {
+    margin-top: 18px;
+    font-size: 17px;
+    color: white;
+}
+
+@keyframes textShow {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes introFade {
+    0%, 75% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+/* MAIN SITE */
+#mainSite {
+    display: none;
+    min-height: 100vh;
+}
+
+header {
+    height: 75px;
+    background: #081426;
+    border-bottom: 1px solid #087cff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #168cff;
+    letter-spacing: 2px;
+}
+
+.menuButton {
+    font-size: 28px;
+    background: none;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+#menu {
+    display: none;
+    background: #0b192c;
+    padding: 15px;
+}
+
+#menu button {
+    width: 100%;
+    padding: 15px;
+    margin: 4px 0;
+    background: #102541;
+    border: 1px solid #163d68;
+    color: white;
+    text-align: right;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.page {
+    display: none;
+    padding: 25px 15px;
+}
+
+#home {
+    display: block;
+    min-height: 80vh;
+    text-align: center;
+    padding-top: 130px;
+    background: radial-gradient(circle, #102e52, #050b16 65%);
+}
+
+.heroLogo {
+    color: #168cff;
+    font-size: 48px;
+    font-weight: bold;
+    letter-spacing: 5px;
+}
+
+.heroText {
+    color: #a9c9e9;
+    margin-top: 15px;
+}
+
+h2 {
+    color: #168cff;
+    margin-bottom: 20px;
+}
+
+.card {
+    background: #0b192c;
+    border: 1px solid #17416c;
+    border-radius: 10px;
+    padding: 15px;
+    margin: 10px 0;
+}
+
+details {
+    background: #0b192c;
+    border: 1px solid #17416c;
+    border-radius: 8px;
+    padding: 14px;
+    margin: 10px 0;
+}
+
+summary {
+    cursor: pointer;
+    color: #38a0ff;
+    font-weight: bold;
+}
+
+.detailsContent {
+    padding-top: 12px;
+    line-height: 2.2;
+}
+
+.action {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    padding: 10px;
+    background: #102b49;
+    border: 1px solid #087cff;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: right;
+}
+
+.coin {
+    color: #168cff;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.price {
+    color: #c3d9ef;
+    margin-top: 8px;
+}
+
+.notice {
+    color: #a9c9e9;
+    font-size: 13px;
+    line-height: 2;
+    margin-top: 15px;
+}
 </style>
 </head>
 
 <body>
 
+<!-- INTRO TEXT -->
 <div id="intro">
-    <video id="introVideo" muted playsinline preload="auto">
-        <source src="./assets/Video.mp4?v=2" type="video/mp4">
-    </video>
-
-    <div id="playBox">
-        <button onclick="startVideo()">پخش ویدئو</button>
-        <button onclick="finishIntro()">ورود به سایت</button>
+    <div class="introText">
+        <div class="introLogo">STORM MTA</div>
+        <div class="introSubtitle">تقدیم می‌کند</div>
     </div>
 </div>
 
+<!-- MAIN WEBSITE -->
 <div id="mainSite">
+
 <header>
     <div class="logo">STORM</div>
     <button class="menuButton" onclick="toggleMenu()">☰</button>
@@ -71,7 +247,9 @@ summary{cursor:pointer;color:#38a0ff;font-weight:bold}
 <section id="forum" class="page">
     <h2>فوروم STORM</h2>
     <div id="factions"></div>
-    <p class="notice">این نسخه نمایشی است و درخواست‌ها ذخیره نمی‌شوند.</p>
+    <p class="notice">
+        درخواست‌های این نسخه نمایشی ذخیره نمی‌شوند.
+    </p>
 </section>
 
 <section id="shop" class="page">
@@ -136,98 +314,97 @@ summary{cursor:pointer;color:#38a0ff;font-weight:bold}
     <h2>آموزش ورود به سرور</h2>
     <div class="card">آموزش به‌زودی قرار می‌گیرد.</div>
 </section>
+
 </div>
 
 <script>
-const video = document.getElementById("introVideo");
 
-function startVideo(){
-    video.play().then(function(){
-        document.getElementById("playBox").style.display="none";
-    }).catch(function(){
-        alert("پخش ویدئو انجام نشد. مسیر فایل را بررسی کن.");
+/* AUTOMATIC INTRO */
+setTimeout(function() {
+    document.getElementById("intro").style.display = "none";
+    document.getElementById("mainSite").style.display = "block";
+}, 3000);
+
+function toggleMenu() {
+    const menu = document.getElementById("menu");
+    menu.style.display =
+        menu.style.display === "block" ? "none" : "block";
+}
+
+function showPage(id) {
+    document.querySelectorAll(".page").forEach(function(page) {
+        page.style.display = "none";
     });
+
+    document.getElementById(id).style.display = "block";
+    document.getElementById("menu").style.display = "none";
 }
 
-function finishIntro(){
-    video.pause();
-    document.getElementById("intro").style.display="none";
-    document.getElementById("mainSite").style.display="block";
-}
-
-video.addEventListener("ended",finishIntro);
-
-video.addEventListener("error",function(){
-    alert("فایل Video.mp4 پیدا نشد یا قابل پخش نیست.");
-});
-
-window.addEventListener("load",function(){
-    video.play().catch(function(){
-        document.getElementById("playBox").style.display="flex";
-    });
-});
-
-function toggleMenu(){
-    const menu=document.getElementById("menu");
-    menu.style.display=menu.style.display==="block"?"none":"block";
-}
-
-function showPage(id){
-    document.querySelectorAll(".page").forEach(function(p){
-        p.style.display="none";
-    });
-    document.getElementById(id).style.display="block";
-    document.getElementById("menu").style.display="none";
-}
-
-const factionNames=[
-    "Taxi","Medic","Mechanic","Sheriff",
-    "PD","Storm International","Justice / دادگستری","F.B.I"
+const factionNames = [
+    "Taxi",
+    "Medic",
+    "Mechanic",
+    "Sheriff",
+    "PD",
+    "Storm International",
+    "Justice / دادگستری",
+    "F.B.I"
 ];
 
-const factions=document.getElementById("factions");
+const factions = document.getElementById("factions");
 
-factionNames.forEach(function(name){
-    const d=document.createElement("details");
-    const s=document.createElement("summary");
-    s.textContent=name;
+factionNames.forEach(function(name) {
+    const details = document.createElement("details");
+    const summary = document.createElement("summary");
+    summary.textContent = name;
 
-    const content=document.createElement("div");
-    content.className="detailsContent";
+    const content = document.createElement("div");
+    content.className = "detailsContent";
 
-    ["عضویت در فکشن","گزارش کار","درخواست مرخصی"].forEach(function(label){
-        const b=document.createElement("button");
-        b.className="action";
-        b.textContent=label;
-        b.onclick=function(){
+    ["عضویت در فکشن", "گزارش کار", "درخواست مرخصی"].forEach(function(action) {
+        const button = document.createElement("button");
+        button.className = "action";
+        button.textContent = action;
+
+        button.onclick = function() {
             alert("این بخش در نسخه نمایشی فعال نیست.");
         };
-        content.appendChild(b);
+
+        content.appendChild(button);
     });
 
-    d.appendChild(s);
-    d.appendChild(content);
-    factions.appendChild(d);
+    details.appendChild(summary);
+    details.appendChild(content);
+    factions.appendChild(details);
 });
 
-const packages=[
-    [500,7500],[1000,15000],[2000,30000],
-    [5000,75000],[10000,150000],[15000,225000],
-    [30000,450000],[50000,750000],
-    [100000,1500000],[200000,3000000]
+const coinPackages = [
+    [500, 7500],
+    [1000, 15000],
+    [2000, 30000],
+    [5000, 75000],
+    [10000, 150000],
+    [15000, 225000],
+    [30000, 450000],
+    [50000, 750000],
+    [100000, 1500000],
+    [200000, 3000000]
 ];
 
-const coinList=document.getElementById("coinList");
+const coinList = document.getElementById("coinList");
 
-packages.forEach(function(item){
-    const card=document.createElement("div");
-    card.className="card";
-    card.innerHTML=
-        '<div class="coin">'+item[0].toLocaleString("en-US")+
-        ' Storm Coin</div><div class="price">'+
-        item[1].toLocaleString("en-US")+' تومان</div>';
+coinPackages.forEach(function(item) {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    card.innerHTML = `
+        <div class="coin">${item[0].toLocaleString("en-US")} Storm Coin</div>
+        <div class="price">${item[1].toLocaleString("en-US")} تومان</div>
+    `;
+
     coinList.appendChild(card);
 });
+
 </script>
 
 </body>
