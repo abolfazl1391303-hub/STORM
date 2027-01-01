@@ -3,60 +3,184 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>STORM MTA | Official Website</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STORM MTA</title>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#050a12;color:#fff;font-family:Tahoma,Arial,sans-serif}
-button{font-family:inherit;cursor:pointer}
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
 
-/* INTRO */
-#intro{position:fixed;inset:0;z-index:1000;background:#000;display:flex;align-items:center;justify-content:center}
-#intro video{width:100%;height:100%;object-fit:cover}
-#videoError{display:none;position:absolute;top:40%;text-align:center;color:white;padding:20px}
-#skipIntro{position:absolute;bottom:25px;left:25px;padding:12px 22px;color:white;background:#087de0;border:0;border-radius:8px}
+body {
+    background: #050b16;
+    color: white;
+    font-family: Tahoma, Arial, sans-serif;
+}
 
-/* HEADER */
-#mainSite{display:none;min-height:100vh}
-header{height:70px;padding:0 20px;display:flex;justify-content:space-between;align-items:center;background:#080f1b;border-bottom:1px solid #087de0}
-.logo{color:#168cff;font-size:25px;font-weight:bold;letter-spacing:3px}
-.menu-button{background:none;color:white;border:0;font-size:30px}
-#menu{display:none;position:absolute;top:70px;right:0;width:240px;background:#101b2a;z-index:20;border:1px solid #087de0}
-#menu.active{display:block}
-#menu button{display:block;width:100%;padding:16px;text-align:right;color:white;background:transparent;border:0;border-bottom:1px solid #23364b}
-#menu button:hover{background:#087de0}
+#intro {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: #020611;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
 
-/* PAGES */
-.page{display:none;max-width:950px;margin:30px auto;padding:20px}
-.page.active{display:block}
-.page h2{color:#168cff;text-align:center;margin-bottom:25px}
+#intro video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
 
-/* HOME */
-#home{max-width:none;margin:0;padding:0}
-.hero{min-height:calc(100vh - 70px);background:linear-gradient(#02081255,#02081299),url("assets/storm-hero.jpg") center/cover no-repeat;display:flex;align-items:center;justify-content:center;text-align:center}
-.hero h1{font-size:clamp(42px,9vw,90px);letter-spacing:8px;text-shadow:0 0 25px #087de0}
+#skip {
+    position: absolute;
+    bottom: 25px;
+    left: 20px;
+    padding: 10px 20px;
+    background: #087cff;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+}
 
-/* MANAGEMENT */
-.team-category{background:#101923;border:1px solid #1678c9;border-radius:12px;margin-bottom:14px;overflow:hidden}
-.team-toggle,.role-toggle{width:100%;display:flex;justify-content:space-between;align-items:center;padding:16px;color:white;background:transparent;border:0;text-align:right}
-.team-toggle{color:#40a9ff;font-weight:bold}
-.team-roles,.members{display:none}
-.team-roles.active,.members.active{display:block}
-.role{margin:0 12px 10px;background:#182633;border-radius:8px}
-.members{padding:4px 16px 12px;color:#75bdff}
+#mainSite {
+    display: none;
+    min-height: 100vh;
+}
 
-/* SHOP */
-.coin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}
-.coin{background:#101b2a;border:1px solid #087de0;padding:22px;text-align:center;border-radius:12px}
-.coin h3{color:#168cff;margin-bottom:10px}
-.coin p{margin:8px}
-.coin img{width:65px;height:65px;object-fit:contain;margin-bottom:10px}
+header {
+    height: 75px;
+    background: #081426;
+    border-bottom: 1px solid #087cff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+}
 
-footer{text-align:center;color:#71849b;padding:25px}
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #168cff;
+    letter-spacing: 2px;
+}
 
-@media(max-width:600px){
-.hero h1{letter-spacing:3px}
+.menuButton {
+    font-size: 28px;
+    background: none;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+#menu {
+    display: none;
+    background: #0b192c;
+    padding: 15px;
+}
+
+#menu button {
+    width: 100%;
+    padding: 15px;
+    margin: 4px 0;
+    background: #102541;
+    border: 1px solid #163d68;
+    color: white;
+    text-align: right;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.page {
+    display: none;
+    padding: 25px 15px;
+}
+
+#home {
+    display: block;
+    min-height: 80vh;
+    text-align: center;
+    padding-top: 130px;
+    background: radial-gradient(circle, #102e52, #050b16 65%);
+}
+
+.heroLogo {
+    color: #168cff;
+    font-size: 48px;
+    font-weight: bold;
+    letter-spacing: 5px;
+}
+
+.heroText {
+    color: #a9c9e9;
+    margin-top: 15px;
+}
+
+h2 {
+    color: #168cff;
+    margin-bottom: 20px;
+}
+
+.card {
+    background: #0b192c;
+    border: 1px solid #17416c;
+    border-radius: 10px;
+    padding: 15px;
+    margin: 10px 0;
+}
+
+details {
+    background: #0b192c;
+    border: 1px solid #17416c;
+    border-radius: 8px;
+    padding: 14px;
+    margin: 10px 0;
+}
+
+summary {
+    cursor: pointer;
+    color: #38a0ff;
+    font-weight: bold;
+}
+
+.detailsContent {
+    padding-top: 12px;
+    line-height: 2.2;
+}
+
+.action {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    padding: 10px;
+    background: #102b49;
+    border: 1px solid #087cff;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: right;
+}
+
+.coin {
+    color: #168cff;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.price {
+    color: #c3d9ef;
+    margin-top: 8px;
+}
+
+.notice {
+    color: #a9c9e9;
+    font-size: 13px;
+    line-height: 2;
+    margin-top: 15px;
 }
 </style>
 </head>
@@ -65,213 +189,238 @@ footer{text-align:center;color:#71849b;padding:25px}
 
 <!-- INTRO VIDEO -->
 <div id="intro">
-  <video id="introVideo" autoplay muted playsinline preload="auto">
-    <source src="assets/storm-intro.mp4" type="video/mp4">
-    مرورگر شما از پخش ویدئو پشتیبانی نمی‌کند.
-  </video>
-  <div id="videoError">
-    ویدئوی STORM بارگذاری نشد.
-    <p>نام و مسیر فایل را بررسی کن.</p>
-  </div>
-  <button id="skipIntro">رد شدن از ویدئو</button>
+    <video id="introVideo" autoplay muted playsinline preload="auto">
+        <source src="assets/Video.mp4" type="video/mp4">
+    </video>
+    <button id="skip" onclick="finishIntro()">ورود به سایت</button>
 </div>
 
-<!-- MAIN SITE -->
+<!-- MAIN WEBSITE -->
 <div id="mainSite">
 
 <header>
-  <div class="logo">STORM</div>
-  <button class="menu-button" id="menuButton" aria-label="باز کردن منو">☰</button>
+    <div class="logo">STORM</div>
+    <button class="menuButton" onclick="toggleMenu()">☰</button>
 </header>
 
 <nav id="menu">
-  <button onclick="showPage('home')">خانه</button>
-  <button onclick="showPage('forum')">فوروم</button>
-  <button onclick="showPage('shop')">فروشگاه</button>
-  <button onclick="showPage('management')">تیم مدیریت</button>
-  <button onclick="showPage('news')">اخبار</button>
-  <button onclick="showPage('rules')">قوانین</button>
-  <button onclick="showPage('guide')">آموزش ورود به سرور</button>
+    <button onclick="showPage('home')">خانه</button>
+    <button onclick="showPage('forum')">فوروم</button>
+    <button onclick="showPage('shop')">فروشگاه</button>
+    <button onclick="showPage('team')">تیم مدیریت</button>
+    <button onclick="showPage('news')">اخبار</button>
+    <button onclick="showPage('rules')">قوانین</button>
+    <button onclick="showPage('tutorial')">آموزش ورود به سرور</button>
 </nav>
 
 <!-- HOME -->
-<section id="home" class="page active">
-  <div class="hero">
-    <h1>STORM MTA</h1>
-  </div>
-</section>
-
-<!-- MANAGEMENT -->
-<section id="management" class="page">
-<h2>STORM MANAGEMENT TEAM</h2>
-
-<div class="team-category">
-<button class="team-toggle">Management Team <span>⌄</span></button>
-<div class="team-roles">
-
-<div class="role">
-<button class="role-toggle">Founder <span>⌄</span></button>
-<div class="members"><p>نیکان قنبری</p></div>
-</div>
-
-<div class="role">
-<button class="role-toggle">Server Manager <span>⌄</span></button>
-<div class="members"><p>ابوالفضل عارفی</p></div>
-</div>
-
-<div class="role">
-<button class="role-toggle">Server Supervisor <span>⌄</span></button>
-<div class="members"><p>هنوز عضوی ثبت نشده است.</p></div>
-</div>
-
-<div class="role">
-<button class="role-toggle">Server Support <span>⌄</span></button>
-<div class="members"><p>هنوز عضوی ثبت نشده است.</p></div>
-</div>
-
-<div class="role">
-<button class="role-toggle">Manager <span>⌄</span></button>
-<div class="members"><p>هنوز عضوی ثبت نشده است.</p></div>
-</div>
-
-</div>
-</div>
-
-<div class="team-category">
-<button class="team-toggle">Faction Team <span>⌄</span></button>
-<div class="team-roles">
-<div class="role"><button class="role-toggle">Faction Manager <span>⌄</span></button><div class="members"><p>هنوز عضوی ثبت نشده است.</p></div></div>
-<div class="role"><button class="role-toggle">Faction Supervisor <span>⌄</span></button><div class="members"><p>هنوز عضوی ثبت نشده است.</p></div></div>
-<div class="role"><button class="role-toggle">Faction Advisor <span>⌄</span></button><div class="members"><p>هنوز عضوی ثبت نشده است.</p></div></div>
-</div>
-</div>
-
-<div class="team-category">
-<button class="team-toggle">Staff Team <span>⌄</span></button>
-<div class="team-roles">
-<div class="role"><button class="role-toggle">Admin <span>⌄</span></button><div class="members"><p>هنوز عضوی ثبت نشده است.</p></div></div>
-<div class="role"><button class="role-toggle">Moderator <span>⌄</span></button><div class="members"><p>هنوز عضوی ثبت نشده است.</p></div></div>
-<div class="role"><button class="role-toggle">Helper Manager <span>⌄</span></button><div class="members"><p>هنوز عضوی ثبت نشده است.</p></div></div>
-<div class="role"><button class="role-toggle">Helper <span>⌄</span></button><div class="members"><p>هنوز عضوی ثبت نشده است.</p></div></div>
-</div>
-</div>
-
-<div class="team-category">
-<button class="team-toggle">Content Team <span>⌄</span></button>
-<div class="team-roles">
-<div class="role"><button class="role-toggle">Content Manager <span>⌄</span></button><div class="members"><p>هنوز عضوی ثبت نشده است.</p></div></div>
-<div class="role"><button class="role-toggle">Director <span>⌄</span></button><div class="members"><p>هنوز عضوی ثبت نشده است.</p></div></div>
-<div class="role"><button class="role-toggle">Editor <span>⌄</span></button><div class="members"><p>هنوز عضوی ثبت نشده است.</p></div></div>
-</div>
-</div>
-</section>
-
-<!-- SHOP -->
-<section id="shop" class="page">
-<h2>STORM COIN SHOP</h2>
-<div class="coin-grid" id="coinGrid"></div>
+<section id="home" class="page">
+    <div class="heroLogo">STORM MTA</div>
+    <p class="heroText">YOUR STORY BEGINS HERE</p>
 </section>
 
 <!-- FORUM -->
 <section id="forum" class="page">
-<h2>STORM FORUM</h2>
-<p>به فوروم رسمی STORM خوش آمدید.</p>
-<p>بخش فکشن‌ها و درخواست‌های اعضا در این قسمت قرار می‌گیرند.</p>
+    <h2>فوروم STORM</h2>
+
+    <div id="factions"></div>
+
+    <p class="notice">
+        درخواست‌های این نسخه نمایشی ذخیره نمی‌شوند.
+        برای اجرای واقعی به حساب کاربری و سرور نیاز است.
+    </p>
+</section>
+
+<!-- SHOP -->
+<section id="shop" class="page">
+    <h2>فروشگاه STORM</h2>
+    <div id="coinList"></div>
+</section>
+
+<!-- MANAGEMENT -->
+<section id="team" class="page">
+    <h2>تیم مدیریت</h2>
+
+    <details>
+        <summary>Management Team</summary>
+        <div class="detailsContent">
+            <details>
+                <summary>Founder</summary>
+                نیکان قنبری
+            </details>
+            <details>
+                <summary>Server Manager</summary>
+                ابوالفضل عارفی
+            </details>
+            <details>
+                <summary>Server Supervisor</summary>
+                هنوز عضوی ثبت نشده است
+            </details>
+            <details>
+                <summary>Server Support</summary>
+                هنوز عضوی ثبت نشده است
+            </details>
+            <details>
+                <summary>Manager</summary>
+                هنوز عضوی ثبت نشده است
+            </details>
+        </div>
+    </details>
+
+    <details>
+        <summary>Faction Team</summary>
+        <div class="detailsContent">
+            <details><summary>Faction Manager</summary>هنوز عضوی ثبت نشده است</details>
+            <details><summary>Faction Supervisor</summary>هنوز عضوی ثبت نشده است</details>
+            <details><summary>Faction Advisor</summary>هنوز عضوی ثبت نشده است</details>
+        </div>
+    </details>
+
+    <details>
+        <summary>Staff Team</summary>
+        <div class="detailsContent">
+            <details><summary>Admin</summary>هنوز عضوی ثبت نشده است</details>
+            <details><summary>Moderator</summary>هنوز عضوی ثبت نشده است</details>
+            <details><summary>Helper Manager</summary>هنوز عضوی ثبت نشده است</details>
+            <details><summary>Helper</summary>هنوز عضوی ثبت نشده است</details>
+        </div>
+    </details>
+
+    <details>
+        <summary>Content Team</summary>
+        <div class="detailsContent">
+            <details><summary>Content Manager</summary>هنوز عضوی ثبت نشده است</details>
+            <details><summary>Director</summary>هنوز عضوی ثبت نشده است</details>
+            <details><summary>Editor</summary>هنوز عضوی ثبت نشده است</details>
+        </div>
+    </details>
 </section>
 
 <!-- NEWS -->
 <section id="news" class="page">
-<h2>اخبار STORM</h2>
-<p>اخبار و اطلاعیه‌های سرور در این قسمت قرار می‌گیرند.</p>
+    <h2>اخبار STORM</h2>
+    <div class="card">هنوز خبری منتشر نشده است.</div>
 </section>
 
 <!-- RULES -->
 <section id="rules" class="page">
-<h2>قوانین STORM</h2>
-<p>قوانین رسمی سرور در این قسمت قرار می‌گیرند.</p>
+    <h2>قوانین سرور</h2>
+    <div class="card">قوانین سرور به‌زودی قرار می‌گیرند.</div>
 </section>
 
-<!-- GUIDE -->
-<section id="guide" class="page">
-<h2>آموزش ورود به سرور</h2>
-<p>راهنمای نصب و ورود به سرور در این قسمت قرار می‌گیرد.</p>
+<!-- TUTORIAL -->
+<section id="tutorial" class="page">
+    <h2>آموزش ورود به سرور</h2>
+    <div class="card">آموزش ورود به سرور به‌زودی قرار می‌گیرد.</div>
 </section>
-
-<footer>STORM MTA | Official Website</footer>
 
 </div>
 
 <script>
-// INTRO
 const intro = document.getElementById("intro");
 const video = document.getElementById("introVideo");
 const mainSite = document.getElementById("mainSite");
-const skipButton = document.getElementById("skipIntro");
-const videoError = document.getElementById("videoError");
 
-function finishIntro(){
-  intro.style.display="none";
-  mainSite.style.display="block";
+function finishIntro() {
+    intro.style.display = "none";
+    mainSite.style.display = "block";
 }
 
-video.addEventListener("ended",finishIntro);
-skipButton.addEventListener("click",finishIntro);
+video.addEventListener("ended", finishIntro);
 
-video.addEventListener("error",()=>{
-  videoError.style.display="block";
+video.addEventListener("error", function() {
+    alert("ویدئو پخش نشد. نام و مسیر فایل Video.mp4 را بررسی کن.");
+    finishIntro();
 });
 
-video.play().catch(()=>{
-  videoError.style.display="block";
+video.play().catch(function() {
+    // دکمه ورود برای شروع دستی در دسترس است.
 });
 
-// MENU
-document.getElementById("menuButton").addEventListener("click",()=>{
-  document.getElementById("menu").classList.toggle("active");
-});
-
-// PAGE NAVIGATION
-function showPage(id){
-  document.querySelectorAll(".page").forEach(page=>{
-    page.classList.remove("active");
-  });
-  document.getElementById(id).classList.add("active");
-  document.getElementById("menu").classList.remove("active");
-  window.scrollTo(0,0);
+function toggleMenu() {
+    const menu = document.getElementById("menu");
+    menu.style.display =
+        menu.style.display === "block" ? "none" : "block";
 }
 
-// MANAGEMENT
-document.querySelectorAll(".team-toggle").forEach(button=>{
-  button.addEventListener("click",()=>{
-    const content=button.nextElementSibling;
-    content.classList.toggle("active");
-    button.querySelector("span").textContent=
-      content.classList.contains("active")?"⌃":"⌄";
-  });
+function showPage(id) {
+    document.querySelectorAll(".page").forEach(function(page) {
+        page.style.display = "none";
+    });
+
+    document.getElementById(id).style.display = "block";
+    document.getElementById("menu").style.display = "none";
+}
+
+const factionNames = [
+    "Taxi",
+    "Medic",
+    "Mechanic",
+    "Sheriff",
+    "PD",
+    "Storm International",
+    "Justice / دادگستری",
+    "F.B.I"
+];
+
+const factions = document.getElementById("factions");
+
+factionNames.forEach(function(name) {
+    const details = document.createElement("details");
+    const summary = document.createElement("summary");
+    summary.textContent = name;
+
+    const content = document.createElement("div");
+    content.className = "detailsContent";
+
+    [
+        "عضویت در فکشن",
+        "گزارش کار",
+        "درخواست مرخصی"
+    ].forEach(function(action) {
+        const button = document.createElement("button");
+        button.className = "action";
+        button.textContent = action;
+
+        button.onclick = function() {
+            alert("این بخش در نسخه نمایشی فعال نیست.");
+        };
+
+        content.appendChild(button);
+    });
+
+    details.appendChild(summary);
+    details.appendChild(content);
+    factions.appendChild(details);
 });
 
-document.querySelectorAll(".role-toggle").forEach(button=>{
-  button.addEventListener("click",()=>{
-    const content=button.nextElementSibling;
-    content.classList.toggle("active");
-    button.querySelector("span").textContent=
-      content.classList.contains("active")?"⌃":"⌄";
-  });
-});
+const coinPackages = [
+    [500, 7500],
+    [1000, 15000],
+    [2000, 30000],
+    [5000, 75000],
+    [10000, 150000],
+    [15000, 225000],
+    [30000, 450000],
+    [50000, 750000],
+    [100000, 1500000],
+    [200000, 3000000]
+];
 
-// STORM COIN PRICES
-const packages=[500,1000,2000,5000,10000,15000,30000,50000,100000,200000];
-const coinGrid=document.getElementById("coinGrid");
+const coinList = document.getElementById("coinList");
 
-packages.forEach(amount=>{
-  const price=amount/1000*15000;
-  const card=document.createElement("div");
-  card.className="coin";
-  card.innerHTML=`
-    <h3>${amount.toLocaleString("en-US")} STORM COIN</h3>
-    <p>${price.toLocaleString("fa-IR")} تومان</p>
-  `;
-  coinGrid.appendChild(card);
+coinPackages.forEach(function(item) {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    card.innerHTML = `
+        <div class="coin">${item[0].toLocaleString("en-US")} Storm Coin</div>
+        <div class="price">
+            ${item[1].toLocaleString("en-US")} تومان
+        </div>
+    `;
+
+    coinList.appendChild(card);
 });
 </script>
 
