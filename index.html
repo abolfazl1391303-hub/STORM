@@ -19,60 +19,59 @@ body {
     font-family: Tahoma, Arial, sans-serif;
 }
 
-/* INTRO */
+/* صفحه ورود */
 #intro {
     position: fixed;
     inset: 0;
     z-index: 1000;
-    background: radial-gradient(circle, #102e52, #020611 75%);
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
-    animation: introFade 3s forwards;
+    background: radial-gradient(circle, #12345a, #020611 75%);
+    animation: introFade 2.5s forwards;
 }
 
-.introText {
-    opacity: 0;
-    animation: textShow 2s forwards;
+.intro-content {
+    animation: logoAppear 1.5s ease forwards;
 }
 
-.introLogo {
-    font-size: 42px;
-    font-weight: bold;
+.intro-logo {
     color: #168cff;
+    font-size: clamp(35px, 10vw, 65px);
+    font-weight: bold;
     letter-spacing: 4px;
     text-shadow: 0 0 25px #087cff;
 }
 
-.introSubtitle {
+.intro-subtitle {
     margin-top: 18px;
-    font-size: 17px;
+    font-size: 20px;
     color: white;
+    font-weight: bold;
 }
 
-@keyframes textShow {
-    0% {
+@keyframes logoAppear {
+    from {
         opacity: 0;
-        transform: translateY(20px);
+        transform: scale(.75);
     }
-    100% {
+    to {
         opacity: 1;
-        transform: translateY(0);
+        transform: scale(1);
     }
 }
 
 @keyframes introFade {
-    0%, 75% {
-        opacity: 1;
-    }
+    0%, 75% { opacity: 1; }
     100% {
         opacity: 0;
         visibility: hidden;
+        pointer-events: none;
     }
 }
 
-/* MAIN SITE */
+/* سایت اصلی */
 #mainSite {
     display: none;
     min-height: 100vh;
@@ -111,7 +110,7 @@ header {
 
 #menu button {
     width: 100%;
-    padding: 15px;
+    padding: 14px;
     margin: 4px 0;
     background: #102541;
     border: 1px solid #163d68;
@@ -130,15 +129,15 @@ header {
     display: block;
     min-height: 80vh;
     text-align: center;
-    padding-top: 130px;
+    padding: 65px 15px;
     background: radial-gradient(circle, #102e52, #050b16 65%);
 }
 
 .heroLogo {
     color: #168cff;
-    font-size: 48px;
+    font-size: 42px;
     font-weight: bold;
-    letter-spacing: 5px;
+    letter-spacing: 4px;
 }
 
 .heroText {
@@ -146,24 +145,54 @@ header {
     margin-top: 15px;
 }
 
+/* دو بخش بالای خانه */
+.home-sections {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    max-width: 700px;
+    margin: 65px auto 0;
+}
+
+.home-card {
+    min-height: 145px;
+    padding: 22px 10px;
+    border-radius: 12px;
+    background: #0b192c;
+    border: 1px solid #087cff;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    transition: .2s;
+}
+
+.home-card:active {
+    background: #15385d;
+}
+
+.home-card .symbol {
+    font-size: 30px;
+    color: #168cff;
+}
+
+.home-card strong {
+    font-size: 15px;
+}
+
 h2 {
     color: #168cff;
     margin-bottom: 20px;
 }
 
-.card {
+.card, details {
     background: #0b192c;
     border: 1px solid #17416c;
     border-radius: 10px;
     padding: 15px;
-    margin: 10px 0;
-}
-
-details {
-    background: #0b192c;
-    border: 1px solid #17416c;
-    border-radius: 8px;
-    padding: 14px;
     margin: 10px 0;
 }
 
@@ -208,20 +237,34 @@ summary {
     line-height: 2;
     margin-top: 15px;
 }
+
+@media (max-width: 360px) {
+    .home-sections {
+        gap: 8px;
+    }
+
+    .home-card {
+        padding: 15px 5px;
+    }
+
+    .home-card strong {
+        font-size: 13px;
+    }
+}
 </style>
 </head>
 
 <body>
 
-<!-- INTRO TEXT -->
+<!-- صفحه ورود -->
 <div id="intro">
-    <div class="introText">
-        <div class="introLogo">STORM MTA</div>
-        <div class="introSubtitle">تقدیم می‌کند</div>
+    <div class="intro-content">
+        <div class="intro-logo">STORM MTA</div>
+        <div class="intro-subtitle">تقدیم می‌کند</div>
     </div>
 </div>
 
-<!-- MAIN WEBSITE -->
+<!-- صفحه اصلی -->
 <div id="mainSite">
 
 <header>
@@ -235,28 +278,47 @@ summary {
     <button onclick="showPage('shop')">فروشگاه</button>
     <button onclick="showPage('team')">تیم مدیریت</button>
     <button onclick="showPage('news')">اخبار</button>
-    <button onclick="showPage('rules')">قوانین</button>
     <button onclick="showPage('tutorial')">آموزش ورود به سرور</button>
+    <button onclick="showPage('rules')">قوانین</button>
 </nav>
 
+<!-- خانه -->
 <section id="home" class="page">
     <div class="heroLogo">STORM MTA</div>
     <p class="heroText">YOUR STORY BEGINS HERE</p>
+
+    <div class="home-sections">
+
+        <button class="home-card" onclick="showPage('news')">
+            <span class="symbol">◈</span>
+            <strong>اخبار STORM</strong>
+        </button>
+
+        <button class="home-card" onclick="showPage('tutorial')">
+            <span class="symbol">▤</span>
+            <strong>آموزش سرور</strong>
+        </button>
+
+    </div>
 </section>
 
+<!-- فوروم -->
 <section id="forum" class="page">
     <h2>فوروم STORM</h2>
     <div id="factions"></div>
     <p class="notice">
         درخواست‌های این نسخه نمایشی ذخیره نمی‌شوند.
+        برای اجرای واقعی به حساب کاربری و سرور نیاز است.
     </p>
 </section>
 
+<!-- فروشگاه -->
 <section id="shop" class="page">
     <h2>فروشگاه STORM</h2>
     <div id="coinList"></div>
 </section>
 
+<!-- تیم مدیریت -->
 <section id="team" class="page">
     <h2>تیم مدیریت</h2>
 
@@ -300,37 +362,42 @@ summary {
     </details>
 </section>
 
+<!-- اخبار -->
 <section id="news" class="page">
     <h2>اخبار STORM</h2>
     <div class="card">هنوز خبری منتشر نشده است.</div>
 </section>
 
-<section id="rules" class="page">
-    <h2>قوانین سرور</h2>
-    <div class="card">قوانین به‌زودی قرار می‌گیرند.</div>
-</section>
-
+<!-- آموزش -->
 <section id="tutorial" class="page">
     <h2>آموزش ورود به سرور</h2>
-    <div class="card">آموزش به‌زودی قرار می‌گیرد.</div>
+    <div class="card">آموزش ورود به سرور به‌زودی قرار می‌گیرد.</div>
+</section>
+
+<!-- قوانین -->
+<section id="rules" class="page">
+    <h2>قوانین سرور</h2>
+    <div class="card">قوانین سرور به‌زودی قرار می‌گیرند.</div>
 </section>
 
 </div>
 
 <script>
 
-/* AUTOMATIC INTRO */
+/* نمایش خودکار سایت بعد از صفحه معرفی */
 setTimeout(function() {
     document.getElementById("intro").style.display = "none";
     document.getElementById("mainSite").style.display = "block";
-}, 3000);
+}, 2500);
 
+/* منو */
 function toggleMenu() {
     const menu = document.getElementById("menu");
     menu.style.display =
         menu.style.display === "block" ? "none" : "block";
 }
 
+/* تغییر صفحات */
 function showPage(id) {
     document.querySelectorAll(".page").forEach(function(page) {
         page.style.display = "none";
@@ -338,8 +405,10 @@ function showPage(id) {
 
     document.getElementById(id).style.display = "block";
     document.getElementById("menu").style.display = "none";
+    window.scrollTo(0, 0);
 }
 
+/* فکشن‌ها */
 const factionNames = [
     "Taxi",
     "Medic",
@@ -378,6 +447,7 @@ factionNames.forEach(function(name) {
     factions.appendChild(details);
 });
 
+/* بسته‌های استورم کوین */
 const coinPackages = [
     [500, 7500],
     [1000, 15000],
